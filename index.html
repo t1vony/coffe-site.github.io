@@ -208,25 +208,40 @@
       }
 
       .liquid-glass-modal {
-        width: calc(100vw - 24px);
-        max-width: 400px;
+        width: calc(100vw - 20px);
+        max-width: 360px;
         height: auto;
-        max-height: calc(100dvh - 24px);
+        max-height: calc(100dvh - 20px);
         display: flex;
         flex-direction: column;
         border-radius: 22px;
+        overflow: hidden;
       }
 
+      /* Пропорции фото ближе к 4:3, чтобы кадр не обрезался сверху и снизу */
       .modal-media {
         width: 100%;
-        height: 130px;
+        height: 225px;
+        background-color: #EFE8DD;
         flex-shrink: 0;
+      }
+
+      .modal-media img {
+        object-fit: cover;
+        object-position: center center;
       }
 
       .modal-body {
         height: auto;
-        padding: 14px 16px;
-        gap: 9px;
+        padding: 12px 14px 14px;
+        gap: 8px;
+      }
+
+      .modal-options-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 8px;
+        align-items: start;
       }
 
       .footer-inner {
@@ -237,13 +252,13 @@
       }
     }
 
-    @media (max-width: 380px) {
+    @media (max-width: 768px) and (max-height: 680px) {
       .modal-media {
-        height: 115px;
+        height: 185px;
       }
       .modal-body {
-        padding: 12px 14px;
-        gap: 7px;
+        padding: 10px 12px 12px;
+        gap: 6px;
       }
     }
 
@@ -493,21 +508,21 @@
   </footer>
 
   <!-- ==================== ОТКРЫТАЯ СТЕКЛЯННАЯ КАРТОЧКА (МОДАЛЬНОЕ ОКНО БЕЗ БЕЛОЙ РАМКИ) ==================== -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 overflow-hidden" style="background-color: rgba(28, 19, 13, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-[10px] sm:p-6 overflow-hidden" style="background-color: rgba(28, 19, 13, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
     <div class="liquid-glass-modal animate-glass">
       
-      <!-- Левая колонка (ПК) / Верхний баннер (Мобильный): фотография с бейджем категории и кнопкой закрытия на телефоне -->
+      <!-- Левая колонка (ПК) / Верхний блок (Мобильный): фотография 4:3 без сильного кропа -->
       <div class="modal-media">
-        <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
-        <span id="modalCategoryBadge" class="absolute top-2.5 left-2.5 md:top-3.5 md:left-3.5 liquid-glass-dark px-2.5 py-1 rounded-xl text-white text-[11px] font-semibold">
+        <img id="modalImage" src="" alt="" class="w-full h-full object-cover object-center">
+        <span id="modalCategoryBadge" style="top: 10px; left: 10px;" class="absolute md:top-3.5 md:left-3.5 liquid-glass-dark px-2.5 py-1 rounded-xl text-white text-[11px] font-semibold">
           Категория
         </span>
-        <!-- Кнопка закрытия на мобильных (34x34px) -->
+        <!-- Кнопка закрытия поверх правого верхнего угла фото (34x34px) -->
         <button
           id="closeProductModalBtnMobile"
           type="button"
-          style="width: 34px; height: 34px;"
-          class="md:hidden absolute top-2.5 right-2.5 rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-white active:scale-95 transition-all cursor-pointer"
+          style="top: 10px; right: 10px; width: 34px; height: 34px;"
+          class="md:hidden absolute rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-white active:scale-95 transition-all cursor-pointer"
           aria-label="Закрыть карточку"
         >
           <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -517,11 +532,11 @@
         </button>
       </div>
 
-      <!-- Правая колонка (ПК) / Основное содержимое (Мобильный) -->
+      <!-- Правая колонка (ПК) / Компактное содержимое (Мобильный) -->
       <div class="modal-body">
         
         <!-- Верхняя часть: Категория (ПК), Заголовок + Цена в одну строку + Кнопка закрытия (ПК 36x36px) -->
-        <div class="flex flex-col gap-1.5 md:gap-2 min-w-0">
+        <div class="flex flex-col gap-1 md:gap-2 min-w-0">
           <div class="flex items-start justify-between gap-2">
             <div class="min-w-0 flex-1">
               <span id="modalCategorySub" class="hidden md:inline-block text-[11px] font-semibold uppercase tracking-wider text-terracotta mb-0.5">
@@ -552,35 +567,35 @@
             </button>
           </div>
 
-          <!-- Описание ровно в 2 строки для единой высоты всех карточек -->
-          <p id="modalDescription" class="text-xs md:text-[13px] text-roast leading-snug line-clamp-2">
+          <!-- Описание ровно в 2 строки -->
+          <p id="modalDescription" class="text-[12.5px] md:text-[13px] text-roast leading-[1.35] line-clamp-2">
             Описание напитка и вкусовых нот.
           </p>
         </div>
 
-        <!-- Средняя часть: Селектор Объёма + Селектор Молока / Подачи (всегда 2 секции для симметричной высоты) -->
-        <div class="flex flex-col gap-2 md:gap-2.5">
-          <div>
+        <!-- Средняя часть: Селектор Объёма + Селектор Молока / Подачи (2 колонки рядом на мобильном) -->
+        <div class="modal-options-grid flex flex-col md:gap-2.5">
+          <div class="min-w-0">
             <span id="modalVolumeLabel" class="text-[10px] md:text-[11px] font-bold uppercase tracking-wider text-mutedText block mb-1">
               Объём
             </span>
-            <div id="modalVolumeOptions" class="flex flex-wrap gap-1.5">
+            <div id="modalVolumeOptions" class="flex flex-wrap gap-1 md:gap-1.5">
               <!-- Кнопки объёма -->
             </div>
           </div>
 
-          <div>
+          <div class="min-w-0">
             <span id="modalSecondOptionLabel" class="text-[10px] md:text-[11px] font-bold uppercase tracking-wider text-mutedText block mb-1">
               Молоко
             </span>
-            <div id="modalSecondOptions" class="flex flex-wrap gap-1.5">
+            <div id="modalSecondOptions" class="flex flex-wrap gap-1 md:gap-1.5">
               <!-- Кнопки молока или способа подачи -->
             </div>
           </div>
         </div>
 
         <!-- Нижняя плашка: Состав и КБЖУ в одну компактную строку -->
-        <div class="modal-soft-pill px-3 py-2 rounded-xl text-[11px] md:text-xs flex items-center justify-between gap-2 min-w-0">
+        <div class="modal-soft-pill px-2.5 md:px-3 py-1.5 md:py-2 rounded-xl text-[11.5px] md:text-xs flex items-center justify-between gap-2 min-w-0">
           <div class="truncate text-espresso min-w-0">
             <span class="text-mutedText">Состав: </span>
             <span id="modalOrigin" class="font-semibold">Эфиопия Гуджи</span>
@@ -994,8 +1009,7 @@
           <button
             type="button"
             onclick="selectModalVolume(${idx})"
-            style="font-size: 12px; padding: 5px 10px;"
-            class="rounded-xl font-semibold transition-all cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
+            class="text-[11px] md:text-[12px] px-2 py-1 md:px-2.5 md:py-1.5 rounded-lg md:rounded-xl font-semibold transition-all cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
               isSelected
                 ? 'bg-espresso text-white'
                 : 'modal-soft-pill text-espresso'
@@ -1020,8 +1034,7 @@
           <button
             type="button"
             onclick="selectModalSecond('${opt.id}')"
-            style="font-size: 12px; padding: 5px 10px;"
-            class="rounded-xl font-semibold transition-all cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
+            class="text-[11px] md:text-[12px] px-2 py-1 md:px-2.5 md:py-1.5 rounded-lg md:rounded-xl font-semibold transition-all cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
               isSelected
                 ? 'bg-terracotta text-white'
                 : 'modal-soft-pill text-espresso'
