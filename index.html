@@ -1,0 +1,1175 @@
+<!DOCTYPE html>
+<html lang="ru" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ЗЕРНО И ЧАШКА — Витрина спешелти-кофейни</title>
+  <!-- Подключение Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Подключение Google Fonts: Plus Jakarta Sans и Cormorant Garamond -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Cormorant Garamond', 'serif'],
+          },
+          colors: {
+            cream: '#FAF7F2',
+            sand: '#F0E7DC',
+            espresso: '#2C1E16',
+            roast: '#4A3528',
+            terracotta: '#8C5A3C',
+            terracottaHover: '#73472D',
+            mutedText: '#6E5D52'
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Базовые настройки: строго без градиентов */
+    body {
+      background-color: #FAF7F2;
+      color: #2C1E16;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    /* Скрытие полосы прокрутки в горизонтальной панели фильтров */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Цена и валюта строго в одну строку */
+    .price-nowrap {
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+    }
+
+    /* Плавная горизонтальная прокрутка чипов на тач-экранах */
+    .touch-scroll-x {
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      touch-action: pan-x;
+    }
+
+    /* ==================== ЭФФЕКТ ЖИДКОГО СТЕКЛА (LIQUID GLASS) ==================== */
+
+    /* Стеклянная навигационная панель поверх фото в шапке */
+    .liquid-glass-nav {
+      background-color: rgba(44, 30, 22, 0.42);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.45),
+        inset 0 -1px 2px rgba(20, 12, 8, 0.25),
+        0 10px 30px rgba(20, 12, 8, 0.22);
+    }
+
+    /* Тёмное жидкое стекло для бейджей на фото */
+    .liquid-glass-dark {
+      background-color: rgba(44, 30, 22, 0.56);
+      backdrop-filter: blur(16px) saturate(160%);
+      -webkit-backdrop-filter: blur(16px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.4),
+        0 6px 18px rgba(20, 12, 8, 0.18);
+    }
+
+    /* Панель фильтров и карточки в обычном состоянии (Liquid Glass) */
+    .liquid-glass-panel,
+    .liquid-glass-card {
+      background-color: rgba(255, 255, 255, 0.45);
+      backdrop-filter: blur(22px) saturate(160%);
+      -webkit-backdrop-filter: blur(22px) saturate(160%);
+      border: 1px solid rgba(255, 255, 255, 0.72);
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.9),
+        inset 0 -1px 2px rgba(44, 30, 22, 0.05),
+        0 10px 30px rgba(44, 30, 22, 0.07);
+    }
+
+    .liquid-glass-card {
+      border-radius: 24px;
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1),
+                  background-color 0.28s ease,
+                  box-shadow 0.28s ease,
+                  border-color 0.28s ease;
+    }
+
+    .liquid-glass-card:hover {
+      transform: translateY(-4px);
+      background-color: rgba(255, 255, 255, 0.62);
+      border-color: rgba(255, 255, 255, 0.9);
+      box-shadow:
+        inset 0 1.5px 2px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(44, 30, 22, 0.05),
+        0 16px 36px rgba(44, 30, 22, 0.11);
+    }
+
+    /* Карточка в открытом модальном состоянии (Liquid Glass Modal) */
+    .liquid-glass-modal {
+      background-color: rgba(255, 255, 255, 0.72);
+      backdrop-filter: blur(28px) saturate(170%);
+      -webkit-backdrop-filter: blur(28px) saturate(170%);
+      border: 1px solid rgba(255, 255, 255, 0.88);
+      border-radius: 28px;
+      box-shadow:
+        inset 0 1px 1px rgba(255, 255, 255, 0.95),
+        inset 0 -1px 2px rgba(44, 30, 22, 0.06),
+        0 24px 60px rgba(44, 30, 22, 0.22);
+    }
+
+    /* Стеклянные чипы внутри карточек и модального окна */
+    .liquid-glass-chip {
+      background-color: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.82);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    /* Полноширинный светлый подвал в эстетике жидкого стекла (Liquid Glass) */
+    .liquid-glass-footer {
+      width: 100%;
+      position: relative;
+      z-index: 2;
+      background-color: rgba(255, 255, 255, 0.58);
+      backdrop-filter: blur(22px) saturate(150%);
+      -webkit-backdrop-filter: blur(22px) saturate(150%);
+      border-top: 1px solid rgba(255, 255, 255, 0.85);
+      box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.9),
+        0 -8px 28px rgba(44, 30, 22, 0.05);
+    }
+
+    .footer-inner {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 24px;
+      display: grid;
+      grid-template-columns: 1.25fr 1.15fr 0.9fr;
+      gap: 28px;
+      align-items: start;
+    }
+
+    /* Улучшение мобильной эргономики до 480px и 768px */
+    @media (max-width: 768px) {
+      .liquid-glass-card:hover {
+        transform: none;
+      }
+      .liquid-glass-modal {
+        border-radius: 24px;
+      }
+      .footer-inner {
+        grid-template-columns: 1fr;
+        gap: 20px;
+        padding: 24px 16px;
+        text-align: left;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .liquid-glass-card {
+        border-radius: 20px;
+      }
+      .liquid-glass-modal {
+        border-radius: 20px;
+      }
+    }
+
+    @keyframes glassAppear {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .animate-glass {
+      animation: glassAppear 0.28s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col bg-cream text-espresso selection:bg-terracotta selection:text-white relative">
+
+  <!-- ==================== 1. ВЕРХНЯЯ СЕКЦИЯ / ШАПКА С ФОНОВОЙ ФОТОГРАФИЕЙ ==================== -->
+  <header class="relative w-full overflow-hidden bg-espresso text-cream shrink-0">
+    <!-- Фоновая фотография атмосферной спешелти-кофейни и латте-арта -->
+    <img
+      src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=85"
+      alt="Интерьер спешелти-кофейни и латте-арт ЗЕРНО И ЧАШКА"
+      onerror="this.style.display='none'"
+      class="absolute inset-0 w-full h-full object-cover object-center scale-[1.01]"
+    >
+    <!-- Сплошная полупрозрачная тёмно-кофейная подложка (строго без градиентов) -->
+    <div class="absolute inset-0" style="background-color: rgba(34, 22, 16, 0.62);" aria-hidden="true"></div>
+
+    <!-- Контейнер содержимого верхней секции -->
+    <div class="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12 flex flex-col justify-between min-h-[260px] sm:min-h-[340px] lg:min-h-[380px]">
+      
+      <!-- Стеклянная навигационная плашка с названием, адресом и статусом кофейни -->
+      <div class="liquid-glass-nav rounded-2xl px-3.5 sm:px-6 py-3 sm:py-3.5 flex items-center justify-between gap-3">
+        
+        <!-- Название и адрес -->
+        <div class="flex items-center gap-3 min-w-0">
+          <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl bg-terracotta text-white flex items-center justify-center shrink-0 border border-white/25" aria-hidden="true">
+            <svg class="w-4 h-4 sm:w-5 sm:h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M17 8h1a4 4 0 1 1 0 8h-1"></path>
+              <path d="M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"></path>
+              <line x1="6" y1="2" x2="6" y2="4"></line>
+              <line x1="10" y1="2" x2="10" y2="4"></line>
+              <line x1="14" y1="2" x2="14" y2="4"></line>
+            </svg>
+          </div>
+          <div class="min-w-0">
+            <a href="#" class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-white leading-none block truncate">
+              ЗЕРНО И ЧАШКА
+            </a>
+            <p class="text-[11px] sm:text-xs text-white/80 mt-1 truncate">
+              ул. Большая Никитская, 24/1, стр. 2 • 08:00–22:00
+            </p>
+          </div>
+        </div>
+
+        <!-- Статус кофейни -->
+        <span class="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-medium px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-xl bg-white/10 text-white border border-white/20 shrink-0">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
+          <span class="hidden sm:inline">Открыто • Свежая обжарка</span>
+          <span class="sm:hidden">Открыто</span>
+        </span>
+
+      </div>
+
+      <!-- Лаконичный заголовок и подзаголовок в верхнем блоке -->
+      <div class="mt-6 sm:mt-10 max-w-2xl">
+        <div class="inline-flex items-center gap-2 liquid-glass-dark px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium text-white/95 mb-3">
+          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
+          <span>Спешелти-зерно свежей обжарки и ремесленная пекарня</span>
+        </div>
+
+        <h1 class="font-serif text-3xl sm:text-5xl lg:text-6xl font-bold text-white leading-[1.08] tracking-tight">
+          Свежая обжарка и авторский кофе
+        </h1>
+
+        <p class="text-xs sm:text-base text-white/85 mt-2.5 sm:mt-3.5 leading-relaxed max-w-xl">
+          Отбираем микролоты арабики, завариваем классику, альтернативу и церемонный матча, а каждое утро достаём из печи хрустящие круассаны.
+        </p>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- ==================== 2. ВИТРИНА С ФИЛЬТРАМИ И ЖИДКИМ СТЕКЛОМ (MAIN) ==================== -->
+  <main id="showcase" class="relative flex-1 w-full bg-cream overflow-hidden">
+    
+    <!-- Размытые декоративные круги тёплых кофейно-карамельных сплошных оттенков (строго без градиентов) -->
+    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
+      <div class="absolute -top-24 -left-24 w-[320px] h-[320px] sm:w-[480px] sm:h-[480px] rounded-full opacity-80" style="background-color: #E8D8C8; filter: blur(95px);"></div>
+      <div class="absolute top-[14%] right-[-18%] sm:right-[-8%] w-[340px] h-[340px] sm:w-[520px] sm:h-[520px] rounded-full opacity-75" style="background-color: #DEC2A8; filter: blur(110px);"></div>
+      <div class="absolute top-[42%] left-[12%] sm:left-[18%] w-[300px] h-[300px] sm:w-[460px] sm:h-[460px] rounded-full opacity-65" style="background-color: #C99E7A; filter: blur(105px);"></div>
+      <div class="absolute top-[65%] -left-16 w-[320px] h-[320px] sm:w-[500px] sm:h-[500px] rounded-full opacity-80" style="background-color: #E6D3C0; filter: blur(95px);"></div>
+      <div class="absolute bottom-[-10%] right-[5%] sm:right-[10%] w-[340px] h-[340px] sm:w-[540px] sm:h-[540px] rounded-full opacity-75" style="background-color: #DEC2A8; filter: blur(110px);"></div>
+    </div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-3.5 sm:px-6 lg:px-8 py-5 sm:py-9">
+
+      <!-- Стеклянная панель фильтров, поиска и сортировки -->
+      <section aria-label="Фильтры витрины" class="mb-5 sm:mb-8">
+        <div class="liquid-glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-5">
+          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+            
+            <!-- Горизонтальная прокрутка чипов категорий с удобной зоной нажатия -->
+            <div id="categoryFilters" class="flex items-center gap-2 touch-scroll-x no-scrollbar pb-1 lg:pb-0 -mx-1 px-1" role="tablist" aria-label="Категории меню">
+              <button type="button" data-category="all" class="filter-btn active min-h-[42px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all bg-espresso text-white border border-espresso cursor-pointer">
+                Все
+              </button>
+              <button type="button" data-category="classic" class="filter-btn min-h-[42px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/60 text-espresso border border-white/80 hover:bg-white/90 cursor-pointer">
+                Классика
+              </button>
+              <button type="button" data-category="signature" class="filter-btn min-h-[42px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/60 text-espresso border border-white/80 hover:bg-white/90 cursor-pointer">
+                Авторский кофе
+              </button>
+              <button type="button" data-category="alternative" class="filter-btn min-h-[42px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/60 text-espresso border border-white/80 hover:bg-white/90 cursor-pointer">
+                Альтернатива
+              </button>
+              <button type="button" data-category="matcha-tea" class="filter-btn min-h-[42px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/60 text-espresso border border-white/80 hover:bg-white/90 cursor-pointer">
+                Матча и чай
+              </button>
+              <button type="button" data-category="desserts" class="filter-btn min-h-[42px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/60 text-espresso border border-white/80 hover:bg-white/90 cursor-pointer">
+                Выпечка
+              </button>
+            </div>
+
+            <!-- Компактный поиск и сортировка на мобильных и десктопе -->
+            <div class="grid grid-cols-1 sm:grid-cols-[minmax(200px,240px)_auto] items-stretch gap-2 shrink-0">
+              <!-- Поле поиска -->
+              <div class="relative">
+                <svg class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="8"></circle>
+                  <path d="m21 21-4.3-4.3"></path>
+                </svg>
+                <input
+                  id="searchInput"
+                  type="text"
+                  placeholder="Поиск по вкусу или названию..."
+                  class="w-full min-h-[42px] pl-9 pr-9 py-2 rounded-xl bg-white/70 border border-white/85 text-xs sm:text-sm text-espresso placeholder:text-mutedText focus:outline-none focus:bg-white focus:border-terracotta transition-all"
+                >
+                <button
+                  id="clearSearchBtn"
+                  type="button"
+                  class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[32px] min-h-[32px] text-mutedText hover:text-espresso flex items-center justify-center cursor-pointer"
+                  aria-label="Очистить поиск"
+                >
+                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M18 6 6 18"></path>
+                    <path d="m6 6 12 12"></path>
+                  </svg>
+                </button>
+              </div>
+
+              <!-- Селект сортировки -->
+              <select
+                id="sortSelect"
+                aria-label="Сортировка по цене"
+                class="w-full sm:w-auto min-h-[42px] px-3 py-2 rounded-xl bg-white/70 border border-white/85 text-xs sm:text-sm text-espresso font-medium focus:outline-none focus:bg-white focus:border-terracotta cursor-pointer transition-all"
+              >
+                <option value="default">По умолчанию</option>
+                <option value="price-asc">Сначала дешевле</option>
+                <option value="price-desc">Сначала дороже</option>
+              </select>
+            </div>
+
+          </div>
+
+          <!-- Строка состояния результатов -->
+          <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-espresso/10 text-[11px] sm:text-xs text-mutedText font-medium">
+            <span id="resultsCounter">Показано позиций: 12</span>
+            <button id="resetAllFiltersBtn" type="button" class="hidden min-h-[32px] px-2 text-terracotta font-semibold hover:underline cursor-pointer">
+              Сбросить фильтры
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- Сетка карточек витрины: 1 колонка на узких экранах, 2 на планшетах, 3-4 на десктопе -->
+      <section aria-label="Каталог напитков и выпечки">
+        <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-6">
+          <!-- Карточки рендерятся через JavaScript -->
+        </div>
+
+        <!-- Состояние пустого поиска -->
+        <div id="emptyState" class="hidden liquid-glass-card p-8 sm:p-10 text-center my-4">
+          <div class="w-12 h-12 rounded-2xl bg-white/80 text-terracotta mx-auto flex items-center justify-center mb-3 border border-white">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8"></circle>
+              <path d="m21 21-4.3-4.3"></path>
+            </svg>
+          </div>
+          <h2 class="text-lg font-bold text-espresso">Ничего не найдено</h2>
+          <p class="text-sm text-mutedText mt-1 max-w-md mx-auto">
+            Попробуйте изменить поисковый запрос или выбрать другую категорию в меню.
+          </p>
+          <button
+            id="emptyResetBtn"
+            type="button"
+            class="mt-4 min-h-[44px] px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracottaHover transition-colors cursor-pointer"
+          >
+            Показать всё меню
+          </button>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ==================== 3. ПОДВАЛ САЙТА В СВЕТЛОМ СТИЛЕ ЖИДКОГО СТЕКЛА (FOOTER) ==================== -->
+  <footer class="liquid-glass-footer text-espresso shrink-0">
+    <div class="footer-inner">
+      
+      <!-- Левый блок: логотип с иконкой кофейного зерна и описание -->
+      <div class="min-w-0">
+        <div class="flex items-center gap-2.5">
+          <span class="w-8 h-8 rounded-xl bg-terracotta text-white flex items-center justify-center shrink-0" aria-hidden="true">
+            <!-- Иконка кофейного зерна -->
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <ellipse cx="12" cy="12" rx="6.5" ry="9.5" transform="rotate(-28 12 12)"></ellipse>
+              <path d="M8.5 5.2c1.2 2.4.5 4.9-.5 6.8s-1.5 4.4-.2 6.8"></path>
+            </svg>
+          </span>
+          <span class="font-serif text-xl font-bold tracking-tight text-espresso leading-none">
+            ЗЕРНО И ЧАШКА
+          </span>
+        </div>
+        <p class="text-xs sm:text-sm text-mutedText leading-relaxed mt-2.5 max-w-sm">
+          Спешелти-кофейня и свежая выпечка каждый день
+        </p>
+      </div>
+
+      <!-- Центральный блок: адрес, часы работы и телефон -->
+      <div class="flex flex-col gap-2 text-xs sm:text-sm text-roast min-w-0">
+        <div class="flex items-start gap-2.5">
+          <svg class="w-4 h-4 text-terracotta shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
+            <circle cx="12" cy="10" r="3"></circle>
+          </svg>
+          <span class="leading-snug">ул. Большая Никитская, 24/1, стр. 2</span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10"></circle>
+            <polyline points="12 6 12 12 16 14"></polyline>
+          </svg>
+          <span>Ежедневно: 08:00 — 22:00</span>
+        </div>
+
+        <div class="flex items-center gap-2.5">
+          <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+          </svg>
+          <a href="tel:+74951234567" class="font-semibold text-espresso hover:text-terracotta transition-colors whitespace-nowrap">
+            +7 (495) 123-45-67
+          </a>
+        </div>
+      </div>
+
+      <!-- Правый блок: копирайт и статус меню -->
+      <div class="flex flex-col md:items-end justify-between gap-1.5 text-xs sm:text-sm md:text-right min-w-0">
+        <span class="font-semibold text-espresso">© 2026 ЗЕРНО И ЧАШКА</span>
+        <span class="inline-flex items-center gap-1.5 text-xs text-mutedText">
+          <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>
+          <span>Актуальное меню витрины</span>
+        </span>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ==================== ОТКРЫТАЯ СТЕКЛЯННАЯ КАРТОЧКА (LIQUID GLASS MODAL) ==================== -->
+  <div id="productModal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-0 sm:p-6 overflow-y-auto" style="background-color: rgba(44, 30, 22, 0.36); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="liquid-glass-modal max-w-2xl w-full max-h-[92dvh] sm:max-h-[90vh] overflow-y-auto animate-glass my-auto">
+      
+      <div class="grid grid-cols-1 md:grid-cols-12">
+        <!-- Верхняя / левая колонка: фото с бейджем и удобным крестиком закрытия на мобильных -->
+        <div class="relative md:col-span-5 aspect-[16/10] sm:aspect-[16/11] md:aspect-auto md:min-h-[380px] bg-sand overflow-hidden shrink-0">
+          <img id="modalImage" src="" alt="" class="w-full h-full object-cover">
+          <span id="modalCategoryBadge" class="absolute top-3 left-3 liquid-glass-dark px-3 py-1 rounded-xl text-white text-[11px] sm:text-xs font-semibold">
+            Категория
+          </span>
+          <button
+            id="closeProductModalBtn"
+            type="button"
+            class="md:hidden absolute top-3 right-3 w-11 h-11 rounded-2xl bg-white/90 text-espresso flex items-center justify-center hover:bg-white active:scale-95 transition-all cursor-pointer shadow-sm"
+            aria-label="Закрыть карточку"
+          >
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18 6 6 18"></path>
+              <path d="m6 6 12 12"></path>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Правая колонка: детали, опции объёма/молока, КБЖУ и итоговая цена без кнопки заказа -->
+        <div class="md:col-span-7 p-4 sm:p-6 flex flex-col justify-between">
+          <div>
+            <!-- Верхняя строка: название и кнопка закрытия для десктопа -->
+            <div class="flex items-start justify-between gap-3">
+              <div class="min-w-0">
+                <h3 id="modalTitle" class="text-lg sm:text-2xl font-bold text-espresso leading-tight">Название позиции</h3>
+                <p id="modalNotes" class="text-xs font-semibold text-terracotta mt-1">Вкусовой профиль</p>
+              </div>
+              <button
+                id="closeProductModalBtnDesktop"
+                type="button"
+                class="hidden md:flex w-10 h-10 rounded-xl liquid-glass-chip text-espresso items-center justify-center hover:bg-white transition-colors shrink-0 cursor-pointer"
+                aria-label="Закрыть карточку"
+              >
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M18 6 6 18"></path>
+                  <path d="m6 6 12 12"></path>
+                </svg>
+              </button>
+            </div>
+
+            <!-- Подробное описание -->
+            <p id="modalDescription" class="text-xs sm:text-sm text-roast leading-relaxed mt-2.5 sm:mt-3">
+              Подробное описание напитка и состава.
+            </p>
+
+            <!-- Блок выбора объёма -->
+            <div id="modalVolumeSection" class="mt-3.5 sm:mt-4">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-mutedText block mb-1.5">Объём порции</span>
+              <div id="modalVolumeOptions" class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-2">
+                <!-- Кнопки объёма рендерятся динамически -->
+              </div>
+            </div>
+
+            <!-- Блок выбора молока (для молочных напитков) -->
+            <div id="modalMilkSection" class="mt-3.5 hidden">
+              <span class="text-[11px] font-bold uppercase tracking-wider text-mutedText block mb-1.5">Молоко</span>
+              <div id="modalMilkOptions" class="flex flex-wrap gap-1.5 sm:gap-2">
+                <!-- Кнопки выбора молока рендерятся динамически -->
+              </div>
+            </div>
+
+            <!-- Зерно/состав и КБЖУ в стеклянных мини-карточках -->
+            <div class="mt-3.5 sm:mt-4 grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs">
+              <div class="liquid-glass-chip p-2.5 rounded-xl">
+                <span class="text-[11px] text-mutedText block">Зерно / Состав</span>
+                <span id="modalOrigin" class="font-semibold text-espresso mt-0.5 block leading-snug">Эфиопия Гуджи</span>
+              </div>
+              <div class="liquid-glass-chip p-2.5 rounded-xl">
+                <span class="text-[11px] text-mutedText block">Пищевая ценность (КБЖУ)</span>
+                <span id="modalNutrition" class="font-semibold text-espresso mt-0.5 block leading-snug">110 ккал · 4/5/11 г</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Итоговая цена в одну строку и кнопка закрытия -->
+          <div class="mt-4 sm:mt-5 pt-3.5 sm:pt-4 border-t border-espresso/10 flex items-center justify-between gap-3">
+            <div class="min-w-0">
+              <span class="text-[11px] text-mutedText block">Стоимость в кофейне</span>
+              <div id="modalPrice" class="price-nowrap text-xl sm:text-2xl font-bold text-espresso mt-0.5">
+                <span>320</span><span>₽</span>
+              </div>
+            </div>
+            <button
+              id="modalCloseFooterBtn"
+              type="button"
+              class="min-h-[42px] px-4 sm:px-5 py-2 rounded-xl liquid-glass-chip text-espresso font-semibold text-xs sm:text-sm hover:bg-white transition-colors shrink-0 cursor-pointer"
+            >
+              Закрыть
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ==================== ВСПЛЫВАЮЩЕЕ УВЕДОМЛЕНИЕ (TOAST) ==================== -->
+  <div id="toastNotification" class="fixed bottom-5 right-5 z-50 hidden items-center gap-2.5 px-4 py-3 rounded-2xl liquid-glass-dark text-white text-sm font-medium">
+    <span class="w-2 h-2 rounded-full bg-amber-300 shrink-0"></span>
+    <span id="toastMessage">Скопировано</span>
+  </div>
+
+  <!-- ==================== ЛОГИКА ВИТРИНЫ (JAVASCRIPT) ==================== -->
+  <script>
+    /**
+     * Доступные опции молока для молочных напитков
+     */
+    const MILK_OPTIONS = [
+      { id: 'regular', label: 'Классическое', extraPrice: 0 },
+      { id: 'oat', label: 'Овсяное', extraPrice: 50 },
+      { id: 'almond', label: 'Миндальное', extraPrice: 60 },
+      { id: 'lactose-free', label: 'Безлактозное', extraPrice: 40 }
+    ];
+
+    /**
+     * Каталог позиций спешелти-кофейни (12 продуманных позиций)
+     */
+    const MENU_ITEMS = [
+      {
+        id: 1,
+        name: 'Двойной эспрессо',
+        category: 'classic',
+        categoryLabel: 'Классика',
+        baseVolume: '60 мл',
+        basePrice: 210,
+        volumes: [
+          { label: '60 мл (Двойной)', priceDelta: 0 },
+          { label: '90 мл (Лунго)', priceDelta: 20 }
+        ],
+        hasMilkOption: false,
+        shortDesc: 'Плотный, сбалансированный шот на зерне натуральной обработки из Бразилии.',
+        fullDesc: 'Классический двойной эспрессо с бархатистой крема, сладким телом и продолжительным послевкусием горького шоколада и жареного фундука.',
+        origin: 'Бразилия Можиана, натуральная',
+        notes: 'Тёмный шоколад · Фундук · Карамель',
+        nutrition: '12 ккал · Б 0.6 / Ж 0.3 / У 1.5 г',
+        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 2,
+        name: 'Флэт Уайт',
+        category: 'classic',
+        categoryLabel: 'Классика',
+        baseVolume: '200 мл',
+        basePrice: 290,
+        volumes: [
+          { label: '200 мл', priceDelta: 0 },
+          { label: '250 мл', priceDelta: 40 }
+        ],
+        hasMilkOption: true,
+        shortDesc: 'Двойной ристретто и шелковистое молоко с тонким слоем глянцевой микропены.',
+        fullDesc: 'Яркий кофейный вкус в сочетании с деликатной сладостью взбитого молока. Идеальный баланс крепости и сливочной текстуры.',
+        origin: 'Колумбия Уила, мытая',
+        notes: 'Красные ягоды · Какао · Тоффи',
+        nutrition: '115 ккал · Б 5.4 / Ж 6.0 / У 8.8 г',
+        image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 3,
+        name: 'Капучино классический',
+        category: 'classic',
+        categoryLabel: 'Классика',
+        baseVolume: '250 мл',
+        basePrice: 280,
+        volumes: [
+          { label: '250 мл', priceDelta: 0 },
+          { label: '350 мл', priceDelta: 60 }
+        ],
+        hasMilkOption: true,
+        shortDesc: 'Эспрессо и воздушная молочная пена при идеальной температуре 60°C.',
+        fullDesc: 'Традиционный капучино с плотной, но нежной молочной шапкой. Подаётся при оптимальной температуре 60°C для раскрытия природной сладости молока.',
+        origin: 'Бразилия + Эфиопия (бленд)',
+        notes: 'Молочный шоколад · Печёное яблоко',
+        nutrition: '130 ккал · Б 6.2 / Ж 6.8 / У 10.2 г',
+        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 4,
+        name: 'Воронка V60 Эфиопия Гуджи',
+        category: 'alternative',
+        categoryLabel: 'Альтернатива',
+        baseVolume: '250 мл',
+        basePrice: 330,
+        volumes: [
+          { label: '250 мл', priceDelta: 0 },
+          { label: '400 мл (Чайник)', priceDelta: 110 }
+        ],
+        hasMilkOption: false,
+        shortDesc: 'Ручное заваривание методом пуровер. Лёгкое чайное тело с цветочной ароматикой.',
+        fullDesc: 'Заваривается индивидуально в керамической воронке Hario V60. Раскрывается по мере остывания от нот жасмина к спелому белому персику.',
+        origin: 'Эфиопия Гуджи, 2100 м',
+        notes: 'Жасмин · Бергамот · Белый персик',
+        nutrition: '5 ккал · Б 0.2 / Ж 0.0 / У 0.8 г',
+        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 5,
+        name: 'Батч-брю Кения Ньери',
+        category: 'alternative',
+        categoryLabel: 'Альтернатива',
+        baseVolume: '250 мл',
+        basePrice: 270,
+        volumes: [
+          { label: '250 мл', priceDelta: 0 },
+          { label: '350 мл', priceDelta: 50 }
+        ],
+        hasMilkOption: false,
+        shortDesc: 'Сочный фильтр-кофе свежей варки с яркой ягодной кислинкой чёрной смородины.',
+        fullDesc: 'Завариваем каждые 40 минут из зерна мытой обработки с вулканических склонов горы Кения. Чистый, искристый вкус с нотами красного грейпфрута.',
+        origin: 'Кения Ньери, SL28 & SL34',
+        notes: 'Чёрная смородина · Грейпфрут · Тростник',
+        nutrition: '5 ккал · Б 0.2 / Ж 0.0 / У 0.8 г',
+        image: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 6,
+        name: 'Раф «Солёная карамель и ваниль»',
+        category: 'signature',
+        categoryLabel: 'Авторский кофе',
+        baseVolume: '300 мл',
+        basePrice: 370,
+        volumes: [
+          { label: '300 мл', priceDelta: 0 },
+          { label: '400 мл', priceDelta: 60 }
+        ],
+        hasMilkOption: false,
+        shortDesc: 'Сливки, эспрессо, домашняя солёная карамель и натуральная стручковая ваниль.',
+        fullDesc: 'Фирменный десертный напиток, взбитый паром до состояния воздушного мусса. Карамель варим сами с добавлением морской соли Мальдон.',
+        origin: 'Бразилия Серрадо + сливки 10%',
+        notes: 'Ириска · Морская соль · Ванильный крем',
+        nutrition: '285 ккал · Б 4.8 / Ж 16.5 / У 28.0 г',
+        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 7,
+        name: 'Латте «Халва и кардамон»',
+        category: 'signature',
+        categoryLabel: 'Авторский кофе',
+        baseVolume: '300 мл',
+        basePrice: 360,
+        volumes: [
+          { label: '300 мл', priceDelta: 0 },
+          { label: '400 мл', priceDelta: 60 }
+        ],
+        hasMilkOption: true,
+        shortDesc: 'Тёплый пряный латте с пастой из кунжутной халвы и зелёным кардамоном.',
+        fullDesc: 'Согревающий авторский напиток с восточным акцентом: ореховая сладость тахини, пряность свежемолотого кардамона и плотный эспрессо.',
+        origin: 'Колумбия Супремо + тахини',
+        notes: 'Кунжут · Пряный кардамон · Нуга',
+        nutrition: '240 ккал · Б 7.2 / Ж 11.4 / У 25.5 г',
+        image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 8,
+        name: 'Эспрессо-тоник «Юдзу и розмарин»',
+        category: 'signature',
+        categoryLabel: 'Авторский кофе',
+        baseVolume: '330 мл',
+        basePrice: 350,
+        volumes: [
+          { label: '330 мл', priceDelta: 0 }
+        ],
+        hasMilkOption: false,
+        shortDesc: 'Освежающий микс крафтового тоника, пюре юдзу, веточки розмарина и яркого шота.',
+        fullDesc: 'Искрящийся напиток со льдом, цитрусовой кислинкой японского юдзу, хвойным ароматом свежего розмарина и ягодным эспрессо.',
+        origin: 'Кения Ньери, мытая',
+        notes: 'Юдзу · Грейпфрут · Хвоя · Смородина',
+        nutrition: '95 ккал · Б 0.4 / Ж 0.1 / У 22.0 г',
+        image: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 9,
+        name: 'Церемониальный матча-латте',
+        category: 'matcha-tea',
+        categoryLabel: 'Матча и чай',
+        baseVolume: '250 мл',
+        basePrice: 340,
+        volumes: [
+          { label: '250 мл', priceDelta: 0 },
+          { label: '350 мл', priceDelta: 50 }
+        ],
+        hasMilkOption: true,
+        shortDesc: 'Японский зелёный чай Удзи первого сбора, взбитый венчиком тясэн с нежным молоком.',
+        fullDesc: 'Изумрудный напиток с мягкой сливочной сладостью умами и без терпкости. Особенно хорошо раскрывается на овсяном или миндальном молоке.',
+        origin: 'Япония, префектура Киото (Удзи)',
+        notes: 'Сладкий шпинат · Сливки · Белый шоколад',
+        nutrition: '145 ккал · Б 5.8 / Ж 6.2 / У 15.0 г',
+        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 10,
+        name: 'Пряный чай «Облепиха и имбирь»',
+        category: 'matcha-tea',
+        categoryLabel: 'Матча и чай',
+        baseVolume: '400 мл',
+        basePrice: 320,
+        volumes: [
+          { label: '400 мл (Чайник)', priceDelta: 0 }
+        ],
+        hasMilkOption: false,
+        shortDesc: 'Согревающий ягодный настой из дикой алтайской облепихи, свежего имбиря и мёда.',
+        fullDesc: 'Витаминный авторский чай на основе цельных ягод облепихи, корня имбиря, бадьяна и цветочного мёда.',
+        origin: 'Алтайская облепиха, имбирь, мёд',
+        notes: 'Яркая облепиха · Пряный имбирь · Цветочный мёд',
+        nutrition: '110 ккал · Б 0.8 / Ж 1.5 / У 23.0 г',
+        image: 'https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 11,
+        name: 'Миндальный круассан',
+        category: 'desserts',
+        categoryLabel: 'Выпечка',
+        baseVolume: '135 г',
+        basePrice: 310,
+        volumes: [
+          { label: '135 г (1 шт.)', priceDelta: 0 }
+        ],
+        hasMilkOption: false,
+        shortDesc: 'Хрустящее слоёное тесто на масле 82,5% с кремом франжипан и лепестками миндаля.',
+        fullDesc: 'Выпекаем каждое утро в собственном цеху. Внутри — нежный заварной миндальный крем, сверху — хрустящие миндальные лепестки и сахарная пудра.',
+        origin: 'Мука в/с, масло 82.5%, миндаль',
+        notes: 'Жареный миндаль · Сливочное масло · Ваниль',
+        nutrition: '440 ккал · Б 9.5 / Ж 26.0 / У 41.0 г',
+        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        id: 12,
+        name: 'Баскский чизкейк Сан-Себастьян',
+        category: 'desserts',
+        categoryLabel: 'Выпечка',
+        baseVolume: '150 г',
+        basePrice: 390,
+        volumes: [
+          { label: '150 г (Порция)', priceDelta: 0 }
+        ],
+        hasMilkOption: false,
+        shortDesc: 'Нежный обожжённый чизкейк без песочной основы с кремовой сердцевиной.',
+        fullDesc: 'Готовится из фермерского творожного сыра и сливок при высокой температуре, благодаря чему образуется карамелизированная корочка и тающий центр.',
+        origin: 'Творожный сыр, сливки 33%, ваниль',
+        notes: 'Сливочный сыр · Жжёная карамель · Ваниль',
+        nutrition: '415 ккал · Б 7.8 / Ж 31.0 / У 26.0 г',
+        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    // Состояние приложения
+    const state = {
+      activeCategory: 'all',
+      searchQuery: '',
+      sortBy: 'default',
+      modalState: {
+        itemId: null,
+        selectedVolumeIdx: 0,
+        selectedMilkId: 'regular'
+      }
+    };
+
+    // Ссылки на DOM-элементы
+    const productsGrid = document.getElementById('productsGrid');
+    const emptyState = document.getElementById('emptyState');
+    const resultsCounter = document.getElementById('resultsCounter');
+    const resetAllFiltersBtn = document.getElementById('resetAllFiltersBtn');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearchBtn = document.getElementById('clearSearchBtn');
+    const sortSelect = document.getElementById('sortSelect');
+    const categoryButtons = document.querySelectorAll('.filter-btn');
+
+    // Модальное окно (открытая стеклянная карточка)
+    const productModal = document.getElementById('productModal');
+    const closeProductModalBtn = document.getElementById('closeProductModalBtn');
+    const closeProductModalBtnDesktop = document.getElementById('closeProductModalBtnDesktop');
+    const modalCloseFooterBtn = document.getElementById('modalCloseFooterBtn');
+
+    // Уведомление
+    const toastNotification = document.getElementById('toastNotification');
+    const toastMessage = document.getElementById('toastMessage');
+    let toastTimer = null;
+
+    // Запасной SVG-плейсхолдер
+    const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23F0E7DC'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%238C5A3C'%3E%D0%97%D0%95%D0%A0%D0%9D%D0%9E %D0%98 %D0%A7%D0%90%D0%A8%D0%9A%D0%90%3C/text%3E%3C/svg%3E";
+
+    /**
+     * Показ всплывающего уведомления
+     */
+    function showToast(text) {
+      toastMessage.textContent = text;
+      toastNotification.classList.remove('hidden');
+      toastNotification.classList.add('flex');
+
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toastNotification.classList.add('hidden');
+        toastNotification.classList.remove('flex');
+      }, 2500);
+    }
+
+    /**
+     * Фильтрация и сортировка позиций витрины
+     */
+    function getFilteredProducts() {
+      const query = state.searchQuery.trim().toLowerCase();
+
+      let filtered = MENU_ITEMS.filter(item => {
+        const matchesCategory = state.activeCategory === 'all' || item.category === state.activeCategory;
+        const matchesQuery = !query ||
+          item.name.toLowerCase().includes(query) ||
+          item.shortDesc.toLowerCase().includes(query) ||
+          item.notes.toLowerCase().includes(query) ||
+          item.origin.toLowerCase().includes(query);
+        return matchesCategory && matchesQuery;
+      });
+
+      if (state.sortBy === 'price-asc') {
+        filtered = [...filtered].sort((a, b) => a.basePrice - b.basePrice);
+      } else if (state.sortBy === 'price-desc') {
+        filtered = [...filtered].sort((a, b) => b.basePrice - a.basePrice);
+      }
+
+      return filtered;
+    }
+
+    /**
+     * Рендер сетки карточек витрины в светлом стиле жидкого стекла (без кнопок «В заказ» и с ценой в одну строку)
+     */
+    function renderProducts() {
+      const items = getFilteredProducts();
+
+      resultsCounter.textContent = `Показано позиций: ${items.length}`;
+      const isFiltered = state.activeCategory !== 'all' || state.searchQuery.trim() !== '' || state.sortBy !== 'default';
+      resetAllFiltersBtn.classList.toggle('hidden', !isFiltered);
+
+      if (items.length === 0) {
+        productsGrid.innerHTML = '';
+        productsGrid.classList.add('hidden');
+        emptyState.classList.remove('hidden');
+        return;
+      }
+
+      emptyState.classList.add('hidden');
+      productsGrid.classList.remove('hidden');
+
+      productsGrid.innerHTML = items.map(item => {
+        return `
+          <article
+            onclick="openProductModal(${item.id})"
+            class="liquid-glass-card animate-glass overflow-hidden flex flex-col justify-between group cursor-pointer"
+          >
+            <div>
+              <!-- Изображение позиции с внутренним отступом и скруглением -->
+              <div class="p-2.5 pb-0">
+                <div class="relative aspect-[4/3] rounded-[18px] bg-sand overflow-hidden">
+                  <img
+                    src="${item.image}"
+                    alt="${item.name}"
+                    loading="lazy"
+                    onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
+                    class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
+                  >
+                  <span class="absolute top-2.5 left-2.5 liquid-glass-dark px-2.5 py-1 rounded-xl text-white text-[11px] font-semibold">
+                    ${item.categoryLabel}
+                  </span>
+                  <span class="absolute bottom-2.5 right-2.5 liquid-glass-dark px-2.5 py-0.5 rounded-lg text-white text-[11px] font-medium">
+                    ${item.baseVolume}
+                  </span>
+                </div>
+              </div>
+
+              <!-- Контентная область -->
+              <div class="p-4 sm:p-5 pb-2">
+                <h2 class="text-base font-bold text-espresso leading-snug group-hover:text-terracotta transition-colors">
+                  ${item.name}
+                </h2>
+                <p class="text-[11px] font-semibold text-terracotta mt-1 truncate">
+                  ${item.notes}
+                </p>
+                <p class="text-xs text-mutedText leading-relaxed mt-2 line-clamp-2">
+                  ${item.shortDesc}
+                </p>
+              </div>
+            </div>
+
+            <!-- Нижняя строка: цена и валюта строго в одну строку + индикатор просмотра -->
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 mt-1 border-t border-espresso/10 flex items-center justify-between gap-2">
+              <div class="price-nowrap text-lg font-bold text-espresso">
+                <span>${item.basePrice}</span><span>₽</span>
+              </div>
+
+              <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl liquid-glass-chip text-xs font-semibold text-espresso group-hover:bg-white transition-colors">
+                <span>Состав</span>
+                <span aria-hidden="true">→</span>
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Переключение активной категории
+     */
+    function setCategory(category) {
+      state.activeCategory = category;
+      categoryButtons.forEach(btn => {
+        const isActive = btn.dataset.category === category;
+        if (isActive) {
+          btn.className = 'filter-btn active min-h-[42px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all bg-espresso text-white border border-espresso cursor-pointer';
+        } else {
+          btn.className = 'filter-btn min-h-[42px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/60 text-espresso border border-white/80 hover:bg-white/90 cursor-pointer';
+        }
+      });
+      renderProducts();
+    }
+
+    /**
+     * Сброс всех фильтров
+     */
+    function resetAllFilters() {
+      state.searchQuery = '';
+      state.sortBy = 'default';
+      searchInput.value = '';
+      sortSelect.value = 'default';
+      clearSearchBtn.classList.add('hidden');
+      setCategory('all');
+    }
+
+    /**
+     * Вычисление текущей цены в открытой карточке с учётом объёма и молока
+     */
+    function calculateModalPrice() {
+      const item = MENU_ITEMS.find(p => p.id === state.modalState.itemId);
+      if (!item) return 0;
+
+      const volumeObj = item.volumes[state.modalState.selectedVolumeIdx] || item.volumes[0];
+      const milkObj = item.hasMilkOption
+        ? (MILK_OPTIONS.find(m => m.id === state.modalState.selectedMilkId) || MILK_OPTIONS[0])
+        : { extraPrice: 0 };
+
+      return item.basePrice + volumeObj.priceDelta + milkObj.extraPrice;
+    }
+
+    /**
+     * Отрисовка опций объёма и молока внутри открытой стеклянной карточки
+     */
+    function renderModalOptions() {
+      const item = MENU_ITEMS.find(p => p.id === state.modalState.itemId);
+      if (!item) return;
+
+      // Объём
+      const volumeOptionsContainer = document.getElementById('modalVolumeOptions');
+      volumeOptionsContainer.innerHTML = item.volumes.map((vol, idx) => {
+        const isSelected = idx === state.modalState.selectedVolumeIdx;
+        const deltaHtml = vol.priceDelta > 0
+          ? ` <span class="price-nowrap">(+${vol.priceDelta}&nbsp;₽)</span>`
+          : '';
+        return `
+          <button
+            type="button"
+            onclick="selectModalVolume(${idx})"
+            class="min-h-[42px] px-3 py-2 rounded-xl text-xs font-semibold text-left transition-all cursor-pointer border flex items-center justify-between gap-1.5 flex-wrap ${
+              isSelected
+                ? 'bg-espresso text-white border-espresso shadow-sm'
+                : 'liquid-glass-chip text-espresso hover:bg-white'
+            }"
+          >
+            <span>${vol.label}</span>${deltaHtml}
+          </button>
+        `;
+      }).join('');
+
+      // Молоко
+      const milkSection = document.getElementById('modalMilkSection');
+      const milkOptionsContainer = document.getElementById('modalMilkOptions');
+
+      if (item.hasMilkOption) {
+        milkSection.classList.remove('hidden');
+        milkOptionsContainer.innerHTML = MILK_OPTIONS.map(milk => {
+          const isSelected = milk.id === state.modalState.selectedMilkId;
+          const extraHtml = milk.extraPrice > 0
+            ? ` <span class="price-nowrap">+${milk.extraPrice}&nbsp;₽</span>`
+            : '';
+          return `
+            <button
+              type="button"
+              onclick="selectModalMilk('${milk.id}')"
+              class="min-h-[40px] px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer border inline-flex items-center gap-1 ${
+                isSelected
+                  ? 'bg-terracotta text-white border-terracotta shadow-sm'
+                  : 'liquid-glass-chip text-espresso hover:bg-white'
+              }"
+            >
+              <span>${milk.label}</span>${extraHtml}
+            </button>
+          `;
+        }).join('');
+      } else {
+        milkSection.classList.add('hidden');
+      }
+
+      // Обновление цены в модалке строго в одну строку
+      const finalPrice = calculateModalPrice();
+      document.getElementById('modalPrice').innerHTML = `<span>${finalPrice}</span><span>₽</span>`;
+    }
+
+    function selectModalVolume(idx) {
+      state.modalState.selectedVolumeIdx = idx;
+      renderModalOptions();
+    }
+
+    function selectModalMilk(milkId) {
+      state.modalState.selectedMilkId = milkId;
+      renderModalOptions();
+    }
+
+    /**
+     * Открытие карточки в стиле жидкого стекла (Liquid Glass Modal)
+     */
+    function openProductModal(id) {
+      const item = MENU_ITEMS.find(p => p.id === id);
+      if (!item) return;
+
+      state.modalState.itemId = id;
+      state.modalState.selectedVolumeIdx = 0;
+      state.modalState.selectedMilkId = 'regular';
+
+      const modalImg = document.getElementById('modalImage');
+      modalImg.src = item.image;
+      modalImg.alt = item.name;
+      modalImg.onerror = function() {
+        this.onerror = null;
+        this.src = FALLBACK_IMAGE;
+      };
+
+      document.getElementById('modalCategoryBadge').textContent = item.categoryLabel;
+      document.getElementById('modalTitle').textContent = item.name;
+      document.getElementById('modalNotes').textContent = item.notes;
+      document.getElementById('modalDescription').textContent = item.fullDesc;
+      document.getElementById('modalOrigin').textContent = item.origin;
+      document.getElementById('modalNutrition').textContent = item.nutrition;
+
+      renderModalOptions();
+
+      productModal.classList.remove('hidden');
+      productModal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Закрытие открытой стеклянной карточки
+     */
+    function closeProductModal() {
+      productModal.classList.add('hidden');
+      productModal.classList.remove('flex');
+      document.body.style.overflow = '';
+    }
+
+    // ==================== НАЗНАЧЕНИЕ ОБРАБОТЧИКОВ СОБЫТИЙ ====================
+
+    categoryButtons.forEach(btn => {
+      btn.addEventListener('click', () => setCategory(btn.dataset.category));
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.searchQuery = e.target.value;
+      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
+      renderProducts();
+    });
+
+    clearSearchBtn.addEventListener('click', () => {
+      state.searchQuery = '';
+      searchInput.value = '';
+      clearSearchBtn.classList.add('hidden');
+      searchInput.focus();
+      renderProducts();
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      state.sortBy = e.target.value;
+      renderProducts();
+    });
+
+    resetAllFiltersBtn.addEventListener('click', resetAllFilters);
+    document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+    // Модальное окно (открытая карточка)
+    closeProductModalBtn.addEventListener('click', closeProductModal);
+    closeProductModalBtnDesktop.addEventListener('click', closeProductModal);
+    modalCloseFooterBtn.addEventListener('click', closeProductModal);
+    productModal.addEventListener('click', (e) => {
+      if (e.target === productModal) closeProductModal();
+    });
+
+    // Закрытие по Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        closeProductModal();
+      }
+    });
+
+    // Первичная инициализация
+    renderProducts();
+  </script>
+</body>
+</html>
