@@ -1,1175 +1,1441 @@
 <!DOCTYPE html>
-<html lang="ru" class="scroll-smooth">
+<html lang="ru">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ПЕКУЧЧИ — Витрина спешелти-кофейни</title>
-  <!-- Подключение Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <!-- Подключение Google Fonts: Plus Jakarta Sans и Cormorant Garamond -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Plus Jakarta Sans', 'sans-serif'],
-            serif: ['Cormorant Garamond', 'serif'],
-          },
-          colors: {
-            cream: '#FAF7F2',
-            sand: '#E8DDD0',
-            espresso: '#2C1E16',
-            roast: '#4A3528',
-            terracotta: '#8C5A3C',
-            terracottaHover: '#73472D',
-            mutedText: '#6E5D52'
-          }
-        }
-      }
-    }
-  </script>
-
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ПЕКУЧЧИ — кофейня Specialty Coffee</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
   <style>
-    /* Базовые настройки: строго без градиентов */
+    :root {
+      --bg-milk: #F4EFE6;
+      --ink-coffee: #30251F;
+      --brown-extra: #80583F;
+      --accent-caramel: #B77B52;
+      --card-beige: #DED3C3;
+      --glass-card: rgba(222, 211, 195, 0.78);
+      --glass-card-hover: rgba(222, 211, 195, 0.94);
+      --glass-panel: rgba(244, 239, 230, 0.76);
+      --glass-border: rgba(255, 255, 255, 0.65);
+      --soft-shadow: 0 12px 30px rgba(48, 37, 31, 0.08);
+      --hover-shadow: 0 18px 38px rgba(48, 37, 31, 0.14);
+    }
+
     * {
       box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
     }
 
     body {
-      background-color: #FAF7F2;
-      color: #2C1E16;
-      font-family: 'Plus Jakarta Sans', sans-serif;
-      -webkit-font-smoothing: antialiased;
+      font-family: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-milk);
+      color: var(--ink-coffee);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.55;
       overflow-x: hidden;
     }
 
-    /* Скрытие полосы прокрутки в горизонтальной панели фильтров */
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
-    }
-    .no-scrollbar {
-      -ms-overflow-style: none;
-      scrollbar-width: none;
-    }
-
-    /* Цена и валюта строго в одну строку */
-    .price-nowrap {
-      white-space: nowrap;
-      display: inline-flex;
-      align-items: baseline;
-      gap: 4px;
-    }
-
-    /* Контейнер категорий: на ПК без обрезания с переносом, на мобильных — плавная горизонтальная прокрутка */
-    .category-scroll {
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      overflow: visible;
-      gap: 6px;
-    }
-
-    /* Панель фильтров: разрешаем перенос блока поиска и сортировки при нехватке ширины */
-    .filters-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-    }
-
-    /* ==================== ЭФФЕКТ ЖИДКОГО СТЕКЛА (LIQUID GLASS) ==================== */
-
-    /* Стеклянная навигационная плашка в шапке */
-    .liquid-glass-nav {
-      background-color: rgba(255, 255, 255, 0.14);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border: 1px solid rgba(255, 255, 255, 0.28);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.35),
-        0 12px 32px rgba(28, 19, 13, 0.25);
-    }
-
-    /* Тёмные стеклянные бейджи поверх фотографий */
-    .liquid-glass-dark {
-      background-color: rgba(28, 19, 13, 0.62);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.18);
-    }
-
-    /* Стеклянная панель фильтров */
-    .liquid-glass-panel {
-      background-color: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(22px) saturate(155%);
-      -webkit-backdrop-filter: blur(22px) saturate(155%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 10px 30px rgba(44, 30, 22, 0.06);
-    }
-
-    /* Карточка товара в обычном состоянии (Liquid Glass Card) */
-    .liquid-glass-card {
-      background-color: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(22px) saturate(155%);
-      -webkit-backdrop-filter: blur(22px) saturate(155%);
-      border: 1px solid rgba(255, 255, 255, 0.72);
-      border-radius: 24px;
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.92),
-        0 12px 32px rgba(44, 30, 22, 0.07);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), background-color 0.25s ease, box-shadow 0.28s ease;
-    }
-
-    .liquid-glass-card:hover {
-      transform: translateY(-4px);
-      background-color: rgba(255, 255, 255, 0.74);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.96),
-        0 18px 40px rgba(44, 30, 22, 0.12);
-    }
-
-    /* Стеклянные чипы внутри карточек */
-    .liquid-glass-chip {
-      background-color: rgba(255, 255, 255, 0.65);
-      backdrop-filter: blur(12px) saturate(140%);
-      -webkit-backdrop-filter: blur(12px) saturate(140%);
-      border: 1px solid rgba(255, 255, 255, 0.85);
-      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    }
-
-    /* ==================== ОТКРЫТАЯ КАРТОЧКА (МОДАЛЬНОЕ ОКНО БЕЗ БЕЛОЙ РАМКИ) ==================== */
-    .liquid-glass-modal {
-      background-color: rgba(250, 247, 242, 0.92);
-      backdrop-filter: blur(28px) saturate(155%);
-      -webkit-backdrop-filter: blur(28px) saturate(155%);
-      border: none;
-      border-radius: 24px;
-      box-shadow: 0 26px 64px rgba(28, 19, 13, 0.28);
-      overflow: hidden;
-      width: 680px;
-      max-width: calc(100vw - 32px);
-      height: 420px;
-      display: grid;
-      grid-template-columns: 260px 1fr;
-    }
-
-    .modal-media {
+    /* Шапка и первый экран */
+    .hero-section {
       position: relative;
-      width: 100%;
-      height: 100%;
-      background-color: #E8DDD0;
-      overflow: hidden;
-    }
-
-    .modal-body {
+      min-height: 440px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      height: 100%;
-      padding: 20px 22px;
+      background-color: #30251F;
+      background-image: url('https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1600&q=80');
+      background-size: cover;
+      background-position: center;
+      color: #F4EFE6;
       overflow: hidden;
-      min-width: 0;
     }
 
-    /* Мягкие подложки без белых рамок внутри модального окна */
-    .modal-soft-pill {
-      background-color: rgba(44, 30, 22, 0.065);
-      border: none;
-      box-shadow: none;
+    .hero-scrim {
+      position: absolute;
+      inset: 0;
+      background-color: rgba(48, 37, 31, 0.66);
+      z-index: 1;
     }
 
-    .modal-soft-pill:hover {
-      background-color: rgba(44, 30, 22, 0.12);
-    }
-
-    /* ==================== ПОЛНОШИРИННЫЙ СТЕКЛЯННЫЙ ПОДВАЛ ==================== */
-    .liquid-glass-footer {
-      width: 100%;
+    .site-header {
       position: relative;
       z-index: 2;
-      background-color: rgba(255, 255, 255, 0.58);
-      backdrop-filter: blur(22px) saturate(150%);
-      -webkit-backdrop-filter: blur(22px) saturate(150%);
-      border-top: 1px solid rgba(255, 255, 255, 0.82);
-      box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.9),
-        0 -8px 28px rgba(44, 30, 22, 0.05);
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 20px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
     }
 
-    .footer-inner {
+    .brand-wordmark {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #F4EFE6;
+      text-decoration: none;
+      line-height: 1.05;
+      transition: color 0.2s ease, opacity 0.2s ease;
+    }
+
+    .brand-wordmark:hover {
+      color: #E5B996;
+    }
+
+    .header-info {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+      font-size: 13.5px;
+      color: #F4EFE6;
+      background-color: rgba(244, 239, 230, 0.14);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      padding: 9px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(244, 239, 230, 0.25);
+    }
+
+    .header-divider {
+      width: 1px;
+      height: 14px;
+      background-color: rgba(244, 239, 230, 0.35);
+    }
+
+    .status-open {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 600;
+      color: #E8C3A4;
+    }
+
+    .status-open::before {
+      content: '';
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background-color: #B77B52;
+    }
+
+    .hero-body {
+      position: relative;
+      z-index: 2;
+      max-width: 1200px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 36px 24px 56px;
+    }
+
+    .specialty-tag {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #E2B38E;
+      margin-bottom: 12px;
+    }
+
+    .hero-heading {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 48px;
+      font-weight: 700;
+      line-height: 1.12;
+      max-width: 680px;
+      color: #F4EFE6;
+      margin-bottom: 16px;
+    }
+
+    .hero-rule {
+      width: 64px;
+      height: 2px;
+      background-color: var(--accent-caramel);
+      margin-bottom: 18px;
+    }
+
+    .hero-lead {
+      font-size: 16px;
+      line-height: 1.6;
+      color: #EAE2D5;
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .hero-cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background-color: var(--accent-caramel);
+      color: #FFFFFF;
+      text-decoration: none;
+      font-size: 14.5px;
+      font-weight: 600;
+      padding: 13px 26px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      transition: background-color 0.22s ease, transform 0.22s ease;
+    }
+
+    .hero-cta:hover {
+      background-color: #9F653E;
+      transform: translateY(-2px);
+    }
+
+    /* Витрина с матовым жидким стеклом без градиентов */
+    .menu-main {
+      position: relative;
+      flex: 1 0 auto;
+      background-color: var(--bg-milk);
+      padding: 44px 24px 68px;
+      overflow: hidden;
+    }
+
+    .frosted-orb {
+      position: absolute;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+      filter: blur(85px);
+      opacity: 0.75;
+    }
+
+    .orb-a {
+      width: 440px;
+      height: 440px;
+      background-color: var(--card-beige);
+      top: -60px;
+      left: -90px;
+    }
+
+    .orb-b {
+      width: 480px;
+      height: 480px;
+      background-color: #D5C4AE;
+      top: 320px;
+      right: -120px;
+    }
+
+    .orb-c {
+      width: 390px;
+      height: 390px;
+      background-color: #C9A584;
+      bottom: 40px;
+      left: 24%;
+      opacity: 0.45;
+    }
+
+    .menu-container {
+      position: relative;
+      z-index: 1;
       max-width: 1200px;
       margin: 0 auto;
-      padding: 32px 24px;
+    }
+
+    .section-top {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 22px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid rgba(128, 88, 63, 0.22);
+      flex-wrap: wrap;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 34px;
+      font-weight: 700;
+      line-height: 1.2;
+      color: var(--ink-coffee);
+    }
+
+    .section-note {
+      font-size: 13.5px;
+      color: var(--brown-extra);
+      font-weight: 500;
+    }
+
+    /* Фильтры и поиск */
+    .filters-bar {
+      background-color: var(--glass-panel);
+      backdrop-filter: blur(28px) saturate(130%);
+      -webkit-backdrop-filter: blur(28px) saturate(130%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--soft-shadow);
+      border-radius: 20px;
+      padding: 14px 16px;
+      margin-bottom: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .category-tabs {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .cat-btn {
+      appearance: none;
+      border: 1px solid rgba(128, 88, 63, 0.22);
+      background-color: rgba(244, 239, 230, 0.72);
+      color: var(--ink-coffee);
+      font-family: inherit;
+      font-size: 13.5px;
+      font-weight: 600;
+      padding: 8px 15px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .cat-btn:hover {
+      background-color: var(--card-beige);
+      border-color: var(--accent-caramel);
+    }
+
+    .cat-btn.active {
+      background-color: var(--accent-caramel);
+      color: #FFFFFF;
+      border-color: var(--accent-caramel);
+    }
+
+    .filter-tools {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .search-box,
+    .sort-box {
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--ink-coffee);
+      background-color: rgba(244, 239, 230, 0.85);
+      border: 1px solid rgba(128, 88, 63, 0.25);
+      border-radius: 12px;
+      padding: 8px 13px;
+      outline: none;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .search-box {
+      width: 190px;
+    }
+
+    .search-box::placeholder {
+      color: var(--brown-extra);
+    }
+
+    .search-box:hover,
+    .sort-box:hover,
+    .search-box:focus,
+    .sort-box:focus {
+      border-color: var(--accent-caramel);
+      background-color: #F9F6F0;
+    }
+
+    /* Сетка карточек */
+    .cards-grid {
       display: grid;
-      grid-template-columns: 1.25fr 1.15fr 0.9fr;
-      gap: 28px;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 22px;
+    }
+
+    .menu-card {
+      background-color: var(--glass-card);
+      backdrop-filter: blur(30px) saturate(135%);
+      -webkit-backdrop-filter: blur(30px) saturate(135%);
+      border: 1px solid var(--glass-border);
+      box-shadow: var(--soft-shadow);
+      border-radius: 22px;
+      overflow: hidden;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.45s ease, transform 0.28s ease, box-shadow 0.28s ease, background-color 0.28s ease;
+    }
+
+    .menu-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    .menu-card.visible:hover {
+      transform: translateY(-4px);
+      background-color: var(--glass-card-hover);
+      box-shadow: var(--hover-shadow);
+    }
+
+    .card-photo-wrap {
+      position: relative;
+      aspect-ratio: 4 / 3;
+      width: 100%;
+      background-color: var(--card-beige);
+      overflow: hidden;
+    }
+
+    .card-photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+
+    .menu-card:hover .card-photo-wrap img {
+      transform: scale(1.05);
+    }
+
+    .card-badge {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background-color: var(--ink-coffee);
+      color: #F4EFE6;
+    }
+
+    .card-badge.badge-new {
+      background-color: var(--accent-caramel);
+      color: #FFFFFF;
+    }
+
+    .card-content {
+      padding: 18px 20px 20px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      gap: 9px;
+    }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 19px;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--ink-coffee);
+    }
+
+    .card-cat-label {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--brown-extra);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .card-text {
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--brown-extra);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .card-bottom {
+      margin-top: auto;
+      padding-top: 11px;
+      border-top: 1px solid rgba(48, 37, 31, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .price-inline {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 4px;
+      white-space: nowrap;
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--accent-caramel);
+    }
+
+    .card-details-link {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--ink-coffee);
+    }
+
+    .empty-msg {
+      grid-column: 1 / -1;
+      text-align: center;
+      padding: 46px 20px;
+      background-color: var(--glass-card);
+      border-radius: 20px;
+      border: 1px solid var(--glass-border);
+      color: var(--brown-extra);
+      font-weight: 500;
+    }
+
+    /* Модальное окно открытой карточки без белой рамки */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background-color: rgba(48, 37, 31, 0.48);
+      backdrop-filter: blur(0px);
+      -webkit-backdrop-filter: blur(0px);
+      opacity: 0;
+      transition: opacity 0.28s ease, backdrop-filter 0.28s ease;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+      opacity: 1;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .modal-box {
+      position: relative;
+      width: 680px;
+      max-width: 100%;
+      height: 420px;
+      background-color: rgba(244, 239, 230, 0.96);
+      backdrop-filter: blur(36px);
+      -webkit-backdrop-filter: blur(36px);
+      border: none;
+      box-shadow: 0 24px 60px rgba(48, 37, 31, 0.26);
+      border-radius: 24px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 260px 1fr;
+      transform: translateY(14px) scale(0.95);
+      opacity: 0;
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.26s ease;
+    }
+
+    .modal-overlay.open .modal-box {
+      transform: translateY(0) scale(1);
+      opacity: 1;
+    }
+
+    .modal-img-wrap {
+      width: 100%;
+      height: 100%;
+      background-color: var(--card-beige);
+      overflow: hidden;
+    }
+
+    .modal-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      transform: scale(1.05);
+      transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal-img-wrap img {
+      transform: scale(1);
+    }
+
+    .modal-body {
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      overflow-y: auto;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 12px;
+      right: 12px;
+      z-index: 4;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      border: none;
+      background-color: rgba(48, 37, 31, 0.12);
+      color: var(--ink-coffee);
+      font-size: 20px;
+      line-height: 1;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--accent-caramel);
+      color: #FFFFFF;
+      transform: scale(1.05);
+    }
+
+    .modal-top-info {
+      padding-right: 32px;
+    }
+
+    .modal-title-line {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .modal-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--ink-coffee);
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: var(--brown-extra);
+    }
+
+    .modal-choices {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .choice-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--brown-extra);
+      margin-bottom: 6px;
+    }
+
+    .choice-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .choice-pill {
+      border: none;
+      background-color: var(--card-beige);
+      color: var(--ink-coffee);
+      font-family: inherit;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 10px;
+      cursor: pointer;
+      transition: background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .choice-pill.active {
+      background-color: var(--accent-caramel);
+      color: #FFFFFF;
+    }
+
+    .modal-specs {
+      background-color: var(--card-beige);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--brown-extra);
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .modal-specs strong {
+      color: var(--ink-coffee);
+    }
+
+    /* Подвал сайта */
+    .site-footer {
+      position: relative;
+      z-index: 2;
+      background-color: var(--card-beige);
+      border-top: 1px solid rgba(128, 88, 63, 0.2);
+      padding: 34px 24px;
+      color: var(--brown-extra);
+      font-size: 13.5px;
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.2fr 1fr 1fr;
+      gap: 24px;
       align-items: start;
     }
 
-    /* ==================== МОБИЛЬНАЯ АДАПТАЦИЯ (<= 768px) ==================== */
+    .footer-brand {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--ink-coffee);
+      margin-bottom: 6px;
+    }
+
+    .footer-heading {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-coffee);
+      margin-bottom: 8px;
+    }
+
+    .footer-contact-link {
+      color: var(--ink-coffee);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .footer-contact-link:hover {
+      color: var(--accent-caramel);
+    }
+
+    .social-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .social-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background-color: var(--bg-milk);
+      border: 1px solid rgba(128, 88, 63, 0.25);
+      color: var(--ink-coffee);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .social-btn:hover {
+      background-color: var(--accent-caramel);
+      border-color: var(--accent-caramel);
+      color: #FFFFFF;
+    }
+
+    .social-btn svg {
+      width: 17px;
+      height: 17px;
+      fill: currentColor;
+    }
+
+    @media (max-width: 1024px) {
+      .hero-heading {
+        font-size: 40px;
+      }
+
+      .cards-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
     @media (max-width: 768px) {
-      .category-scroll {
+      .hero-section {
+        min-height: 380px;
+      }
+
+      .site-header {
+        padding: 16px 16px;
+      }
+
+      .brand-wordmark {
+        font-size: 26px;
+      }
+
+      .header-divider {
+        display: none;
+      }
+
+      .hero-body {
+        padding: 24px 16px 40px;
+      }
+
+      .hero-heading {
+        font-size: 31px;
+      }
+
+      .menu-main {
+        padding: 32px 16px 48px;
+      }
+
+      .section-title {
+        font-size: 27px;
+      }
+
+      .category-tabs {
         flex-wrap: nowrap;
         overflow-x: auto;
-        overflow-y: hidden;
+        width: 100%;
+        padding-bottom: 4px;
         -webkit-overflow-scrolling: touch;
-        gap: 8px;
       }
 
-      .filters-bar {
-        flex-direction: column;
-        align-items: stretch;
+      .filter-tools {
+        width: 100%;
       }
 
-      .liquid-glass-card:hover {
-        transform: none;
+      .search-box {
+        flex: 1;
+        min-width: 140px;
       }
 
-      .liquid-glass-modal {
-        width: calc(100vw - 20px);
-        max-width: 360px;
+      .cards-grid {
+        grid-template-columns: 1fr;
+        gap: 16px;
+      }
+
+      /* Компактное модальное окно на телефоне без скролла и с целым фото */
+      .modal-box {
+        width: 360px;
+        max-width: calc(100vw - 24px);
         height: auto;
-        max-height: calc(100dvh - 20px);
-        display: flex;
-        flex-direction: column;
-        border-radius: 22px;
+        max-height: calc(100dvh - 24px);
+        grid-template-columns: 1fr;
+        grid-template-rows: auto 1fr;
+        border-radius: 20px;
+      }
+
+      .modal-img-wrap {
+        height: 210px;
+      }
+
+      .modal-body {
+        padding: 14px 16px;
+        gap: 10px;
+        overflow-y: visible;
+      }
+
+      .modal-name {
+        font-size: 18px;
+      }
+
+      .modal-desc {
+        font-size: 12.5px;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
         overflow: hidden;
       }
 
-      /* Пропорции фото ближе к 4:3, чтобы кадр не обрезался сверху и снизу */
-      .modal-media {
-        width: 100%;
-        height: 225px;
-        background-color: #EFE8DD;
-        flex-shrink: 0;
-      }
-
-      .modal-media img {
-        object-fit: cover;
-        object-position: center center;
-      }
-
-      .modal-body {
-        height: auto;
-        padding: 12px 14px 14px;
+      .modal-choices {
         gap: 8px;
       }
 
-      .modal-options-grid {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 8px;
-        align-items: start;
+      .choice-pill {
+        font-size: 11.5px;
+        padding: 5px 8px;
       }
 
-      .footer-inner {
+      .modal-specs {
+        padding: 8px 10px;
+        font-size: 11.5px;
+      }
+
+      .footer-grid {
         grid-template-columns: 1fr;
-        gap: 20px;
-        padding: 24px 16px;
-        text-align: left;
+        gap: 18px;
       }
-    }
-
-    @media (max-width: 768px) and (max-height: 680px) {
-      .modal-media {
-        height: 185px;
-      }
-      .modal-body {
-        padding: 10px 12px 12px;
-        gap: 6px;
-      }
-    }
-
-    @keyframes glassAppear {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .animate-glass {
-      animation: glassAppear 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-cream text-espresso selection:bg-terracotta selection:text-white relative">
+<body>
+  <section class="hero-section">
+    <div class="hero-scrim"></div>
 
-  <!-- ==================== 1. ШАПКА САЙТА С ФОНОВОЙ ФОТОГРАФИЕЙ ==================== -->
-  <header class="relative w-full overflow-hidden bg-espresso text-cream shrink-0">
-    <!-- Фоновая фотография спешелти-кофейни -->
-    <img
-      src="https://images.unsplash.com/photo-1501339847302-ac426a4a7cbb?auto=format&fit=crop&w=1920&q=85"
-      alt="Спешелти-кофейня ПЕКУЧЧИ"
-      onerror="this.style.display='none'"
-      class="absolute inset-0 w-full h-full object-cover object-center"
-    >
-    <!-- Сплошная полупрозрачная тёмно-кофейная подложка (без градиентов) -->
-    <div class="absolute inset-0" style="background-color: rgba(28, 19, 13, 0.62);" aria-hidden="true"></div>
+    <header class="site-header">
+      <a href="#" class="brand-wordmark">ПЕКУЧЧИ</a>
+      <div class="header-info">
+        <span>ул. Садовая, 18</span>
+        <span class="header-divider"></span>
+        <span>08:00 – 22:00</span>
+        <span class="header-divider"></span>
+        <span class="status-open">Открыто</span>
+      </div>
+    </header>
 
-    <!-- Содержимое шапки -->
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-8 sm:pt-6 sm:pb-12 flex flex-col justify-between min-h-[250px] sm:min-h-[330px] lg:min-h-[360px]">
-      
-      <!-- Верхняя стеклянная плашка с названием, адресом, часами и статусом -->
-      <div class="liquid-glass-nav rounded-2xl px-3.5 sm:px-5 py-3 flex items-center justify-between gap-3">
-        <div class="min-w-0">
-          <a href="#" class="font-serif text-lg sm:text-2xl font-bold tracking-tight text-white leading-none block truncate">
-            ПЕКУЧЧИ
-          </a>
-          <p class="text-[11px] sm:text-xs text-white/80 mt-1 truncate">
-            ул. Большая Никитская, 24/1, стр. 2 • 08:00–22:00
-          </p>
-        </div>
+    <div class="hero-body">
+      <span class="specialty-tag">Specialty Coffee</span>
+      <h1 class="hero-heading">Авторская обжарка и ремесленная пекарня</h1>
+      <div class="hero-rule"></div>
+      <p class="hero-lead">Свежий зерновой кофе, выверенная экстракция и тёплая выпечка каждый день в спокойном пространстве у дома.</p>
+      <a href="#menuSection" class="hero-cta">Перейти к меню</a>
+    </div>
+  </section>
 
-        <!-- Статус кофейни -->
-        <span class="inline-flex items-center gap-1.5 sm:gap-2 text-[11px] sm:text-xs font-medium px-2.5 sm:px-3.5 py-1.5 rounded-xl bg-white/15 text-white shrink-0">
-          <span class="w-2 h-2 rounded-full bg-emerald-400 shrink-0"></span>
-          <span class="hidden sm:inline">Открыто • Свежая обжарка</span>
-          <span class="sm:hidden">Открыто</span>
-        </span>
+  <main class="menu-main" id="menuSection">
+    <div class="frosted-orb orb-a"></div>
+    <div class="frosted-orb orb-b"></div>
+    <div class="frosted-orb orb-c"></div>
+
+    <div class="menu-container">
+      <div class="section-top">
+        <h2 class="section-title">Меню витрины</h2>
+        <span class="section-note">Нажмите на позицию, чтобы выбрать объём и подачу</span>
       </div>
 
-      <!-- Заголовок и подзаголовок (без кнопки «Перейти к меню») -->
-      <div class="mt-6 sm:mt-10 max-w-2xl">
-        <div class="inline-flex items-center gap-2 liquid-glass-dark px-3 py-1 rounded-full text-[11px] sm:text-xs font-medium text-white/95 mb-3">
-          <span class="w-1.5 h-1.5 rounded-full bg-amber-300 shrink-0"></span>
-          <span>Спешелти-зерно свежей обжарки и ремесленная пекарня</span>
-        </div>
-
-        <h1 class="font-serif text-3xl sm:text-5xl lg:text-[54px] font-bold text-white leading-[1.08] tracking-tight">
-          Свежая обжарка и авторский кофе
-        </h1>
-
-        <p class="text-xs sm:text-base text-white/85 mt-2.5 sm:mt-3.5 leading-relaxed max-w-xl">
-          Отбираем микролоты арабики, завариваем классику, альтернативу и церемонный матча, а каждое утро достаём из печи хрустящие круассаны.
-        </p>
-      </div>
-
-    </div>
-  </header>
-
-  <!-- ==================== 2. ВИТРИНА С ФИЛЬТРАМИ И ЖИДКИМ СТЕКЛОМ (MAIN) ==================== -->
-  <main id="showcase" class="relative flex-1 w-full bg-cream overflow-hidden">
-    
-    <!-- Крупные размытые сплошные круги тёплых кофейно-карамельных оттенков (без градиентов) -->
-    <div class="pointer-events-none absolute inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <div class="absolute -top-20 -left-20 w-[340px] h-[340px] sm:w-[460px] sm:h-[460px] rounded-full opacity-85" style="background-color: #E6D2BE; filter: blur(80px);"></div>
-      <div class="absolute top-[16%] right-[-14%] sm:right-[-6%] w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] rounded-full opacity-80" style="background-color: #D9B798; filter: blur(80px);"></div>
-      <div class="absolute top-[45%] left-[12%] sm:left-[20%] w-[320px] h-[320px] sm:w-[440px] sm:h-[440px] rounded-full opacity-70" style="background-color: #C79B74; filter: blur(80px);"></div>
-      <div class="absolute bottom-[-8%] right-[8%] w-[340px] h-[340px] sm:w-[480px] sm:h-[480px] rounded-full opacity-85" style="background-color: #E2CCB5; filter: blur(80px);"></div>
-    </div>
-
-    <div class="relative z-10 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-9">
-
-      <!-- Стеклянная панель фильтров, поиска и сортировки -->
-      <section aria-label="Фильтры витрины" class="mb-6 sm:mb-8">
-        <div class="liquid-glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-4 lg:p-5">
-          <div class="filters-bar">
-            
-            <!-- Категории: на ПК помещаются полностью без обрезания, на мобильном скроллятся -->
-            <div id="categoryFilters" class="category-scroll no-scrollbar pb-1 md:pb-0" role="tablist" aria-label="Категории меню">
-              <button type="button" data-category="all" class="filter-btn active min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-all bg-espresso text-white border border-espresso cursor-pointer">
-                Все
-              </button>
-              <button type="button" data-category="classic" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
-                Классика
-              </button>
-              <button type="button" data-category="signature" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
-                Авторский кофе
-              </button>
-              <button type="button" data-category="alternative" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
-                Альтернатива
-              </button>
-              <button type="button" data-category="matcha-tea" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
-                Матча и чай
-              </button>
-              <button type="button" data-category="desserts" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
-                Выпечка
-              </button>
-            </div>
-
-            <!-- Поиск и сортировка -->
-            <div class="grid grid-cols-1 sm:grid-cols-[minmax(165px,195px)_auto] items-stretch gap-2 shrink-0 max-w-full">
-              <div class="relative">
-                <svg class="w-4 h-4 text-mutedText absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="8"></circle>
-                  <path d="m21 21-4.3-4.3"></path>
-                </svg>
-                <input
-                  id="searchInput"
-                  type="text"
-                  placeholder="Поиск..."
-                  class="w-full min-h-[38px] pl-8 pr-8 py-1.5 rounded-xl bg-white/75 border border-white/85 text-xs sm:text-[13px] text-espresso placeholder:text-mutedText focus:outline-none focus:bg-white focus:border-terracotta transition-all"
-                >
-                <button
-                  id="clearSearchBtn"
-                  type="button"
-                  class="hidden absolute right-1 top-1/2 -translate-y-1/2 min-w-[28px] min-h-[28px] text-mutedText hover:text-espresso flex items-center justify-center cursor-pointer"
-                  aria-label="Очистить поиск"
-                >
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M18 6 6 18"></path>
-                    <path d="m6 6 12 12"></path>
-                  </svg>
-                </button>
-              </div>
-
-              <select
-                id="sortSelect"
-                aria-label="Сортировка по цене"
-                class="w-full sm:w-auto min-h-[38px] px-3 py-1.5 rounded-xl bg-white/75 border border-white/85 text-xs sm:text-[13px] text-espresso font-medium focus:outline-none focus:bg-white focus:border-terracotta cursor-pointer transition-all"
-              >
-                <option value="default">По умолчанию</option>
-                <option value="price-asc">Сначала дешевле</option>
-                <option value="price-desc">Сначала дороже</option>
-              </select>
-            </div>
-
-          </div>
-
-          <!-- Счётчик позиций -->
-          <div class="flex items-center justify-between mt-3 pt-2.5 border-t border-espresso/10 text-[11px] sm:text-xs text-mutedText font-medium">
-            <span id="resultsCounter">Показано позиций: 9</span>
-            <button id="resetAllFiltersBtn" type="button" class="hidden min-h-[28px] px-2 text-terracotta font-semibold hover:underline cursor-pointer">
-              Сбросить фильтры
-            </button>
-          </div>
+      <section class="filters-bar" aria-label="Фильтры и поиск по меню">
+        <div class="category-tabs" id="categoryTabs"></div>
+        <div class="filter-tools">
+          <input type="search" id="searchBox" class="search-box" placeholder="Поиск по названию..." aria-label="Поиск по названию" />
+          <select id="sortBox" class="sort-box" aria-label="Сортировка">
+            <option value="default">По умолчанию</option>
+            <option value="price-asc">Сначала дешевле</option>
+            <option value="price-desc">Сначала дороже</option>
+          </select>
         </div>
       </section>
 
-      <!-- Сетка карточек витрины: 3 колонки на десктопе, 2 на планшете, 1 на мобильном -->
-      <section aria-label="Каталог напитков и выпечки">
-        <div id="productsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          <!-- Карточки рендерятся через JavaScript -->
-        </div>
-
-        <!-- Пустое состояние при поиске -->
-        <div id="emptyState" class="hidden liquid-glass-card p-8 sm:p-10 text-center my-4">
-          <div class="w-12 h-12 rounded-2xl bg-white/80 text-terracotta mx-auto flex items-center justify-center mb-3">
-            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="11" cy="11" r="8"></circle>
-              <path d="m21 21-4.3-4.3"></path>
-            </svg>
-          </div>
-          <h2 class="text-lg font-bold text-espresso">Ничего не найдено</h2>
-          <p class="text-sm text-mutedText mt-1 max-w-md mx-auto">
-            Попробуйте изменить поисковый запрос или выбрать другую категорию в меню.
-          </p>
-          <button
-            id="emptyResetBtn"
-            type="button"
-            class="mt-4 min-h-[42px] px-5 py-2.5 rounded-xl bg-terracotta text-white text-sm font-semibold hover:bg-terracottaHover transition-colors cursor-pointer"
-          >
-            Показать всё меню
-          </button>
-        </div>
-      </section>
-
+      <section class="cards-grid" id="cardsGrid" aria-live="polite"></section>
     </div>
   </main>
 
-  <!-- ==================== 3. ПОДВАЛ САЙТА (FOOTER) ==================== -->
-  <footer class="liquid-glass-footer text-espresso shrink-0">
-    <div class="footer-inner">
-      
-      <!-- Колонка 1: Название и описание -->
-      <div class="min-w-0">
-        <span class="font-serif text-xl font-bold tracking-tight text-espresso leading-none block">
-          ПЕКУЧЧИ
-        </span>
-        <p class="text-xs sm:text-sm text-mutedText leading-relaxed mt-2.5 max-w-sm">
-          Спешелти-кофейня и ремесленная выпечка каждый день.
-        </p>
+  <footer class="site-footer">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">ПЕКУЧЧИ</div>
+        <p>Кофейня и пекарня в стиле Specialty Coffee. Актуальная витрина меню и состава напитков и выпечки.</p>
       </div>
-
-      <!-- Колонка 2: Контакты и часы работы -->
-      <div class="flex flex-col gap-2 text-xs sm:text-sm text-roast min-w-0">
-        <div class="flex items-start gap-2.5">
-          <svg class="w-4 h-4 text-terracotta shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"></path>
-            <circle cx="12" cy="10" r="3"></circle>
-          </svg>
-          <span class="leading-snug">ул. Большая Никитская, 24/1, стр. 2</span>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-          <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="12" cy="12" r="10"></circle>
-            <polyline points="12 6 12 12 16 14"></polyline>
-          </svg>
-          <span>Ежедневно: 08:00 — 22:00</span>
-        </div>
-
-        <div class="flex items-center gap-2.5">
-          <svg class="w-4 h-4 text-terracotta shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
-          </svg>
-          <a href="tel:+74951234567" class="font-semibold text-espresso hover:text-terracotta transition-colors whitespace-nowrap">
-            +7 (495) 123-45-67
+      <div>
+        <div class="footer-heading">Контакты и адрес</div>
+        <p>ул. Садовая, 18 · Ежедневно 08:00 – 22:00</p>
+        <p><a href="tel:+79991234567" class="footer-contact-link">+7 (999) 123-45-67</a></p>
+      </div>
+      <div>
+        <div class="footer-heading">Соцсети и информация</div>
+        <p>© 2026 ПЕКУЧЧИ</p>
+        <div class="social-row" aria-label="Социальные сети">
+          <a href="#menuSection" class="social-btn" aria-label="Telegram">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M21.5 3.6L2.7 10.8c-1.3.5-1.3 1.2-.2 1.6l4.8 1.5 11.2-7.1c.5-.3 1-.1.6.2l-9.1 8.2-.3 4.9c.5 0 .7-.2 1-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 5.1c.3-1.2-.5-1.8-1.5-1.5z" />
+            </svg>
+          </a>
+          <a href="#menuSection" class="social-btn" aria-label="Сообщество">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 4a8 8 0 1 0 0 16 8 8 0 0 0 0-16zm0 3.2a4.8 4.8 0 1 1 0 9.6 4.8 4.8 0 0 1 0-9.6z" />
+            </svg>
           </a>
         </div>
       </div>
-
-      <!-- Колонка 3: Копирайт -->
-      <div class="flex flex-col md:items-end justify-between gap-1.5 text-xs sm:text-sm md:text-right min-w-0">
-        <span class="font-semibold text-espresso">© 2026 ПЕКУЧЧИ</span>
-        <span class="inline-flex items-center gap-1.5 text-xs text-mutedText">
-          <span class="w-1.5 h-1.5 rounded-full bg-terracotta shrink-0"></span>
-          <span>Актуальное меню витрины</span>
-        </span>
-      </div>
-
     </div>
   </footer>
 
-  <!-- ==================== ОТКРЫТАЯ СТЕКЛЯННАЯ КАРТОЧКА (МОДАЛЬНОЕ ОКНО БЕЗ БЕЛОЙ РАМКИ) ==================== -->
-  <div id="productModal" class="fixed inset-0 z-50 hidden items-center justify-center p-[10px] sm:p-6 overflow-hidden" style="background-color: rgba(28, 19, 13, 0.45); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="liquid-glass-modal animate-glass">
-      
-      <!-- Левая колонка (ПК) / Верхний блок (Мобильный): фотография 4:3 без сильного кропа -->
-      <div class="modal-media">
-        <img id="modalImage" src="" alt="" class="w-full h-full object-cover object-center">
-        <span id="modalCategoryBadge" style="top: 10px; left: 10px;" class="absolute md:top-3.5 md:left-3.5 liquid-glass-dark px-2.5 py-1 rounded-xl text-white text-[11px] font-semibold">
-          Категория
-        </span>
-        <!-- Кнопка закрытия поверх правого верхнего угла фото (34x34px) -->
-        <button
-          id="closeProductModalBtnMobile"
-          type="button"
-          style="top: 10px; right: 10px; width: 34px; height: 34px;"
-          class="md:hidden absolute rounded-full bg-white/90 text-espresso flex items-center justify-center hover:bg-white active:scale-95 transition-all cursor-pointer"
-          aria-label="Закрыть карточку"
-        >
-          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-            <path d="M18 6 6 18"></path>
-            <path d="m6 6 12 12"></path>
-          </svg>
-        </button>
+  <div class="modal-overlay" id="itemModal" role="dialog" aria-modal="true" aria-labelledby="modalName">
+    <div class="modal-box" id="modalBox">
+      <button type="button" class="modal-close-btn" id="modalCloseBtn" aria-label="Закрыть карточку">&times;</button>
+      <div class="modal-img-wrap">
+        <img id="modalPhoto" src="" alt="" />
       </div>
-
-      <!-- Правая колонка (ПК) / Компактное содержимое (Мобильный) -->
       <div class="modal-body">
-        
-        <!-- Верхняя часть: Категория (ПК), Заголовок + Цена в одну строку + Кнопка закрытия (ПК 36x36px) -->
-        <div class="flex flex-col gap-1 md:gap-2 min-w-0">
-          <div class="flex items-start justify-between gap-2">
-            <div class="min-w-0 flex-1">
-              <span id="modalCategorySub" class="hidden md:inline-block text-[11px] font-semibold uppercase tracking-wider text-terracotta mb-0.5">
-                Категория
-              </span>
-              <div class="flex items-baseline justify-between gap-2">
-                <h3 id="modalTitle" class="text-[17px] md:text-[20px] font-bold text-espresso leading-tight truncate">
-                  Название позиции
-                </h3>
-                <div id="modalPrice" class="price-nowrap text-[17px] md:text-[20px] font-bold text-terracotta shrink-0">
-                  <span>320</span><span>₽</span>
-                </div>
-              </div>
-            </div>
-
-            <!-- Кнопка закрытия на ПК (36x36px) -->
-            <button
-              id="closeProductModalBtnDesktop"
-              type="button"
-              style="width: 36px; height: 36px;"
-              class="hidden md:flex rounded-xl modal-soft-pill text-espresso items-center justify-center transition-colors shrink-0 cursor-pointer"
-              aria-label="Закрыть карточку"
-            >
-              <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M18 6 6 18"></path>
-                <path d="m6 6 12 12"></path>
-              </svg>
-            </button>
+        <div class="modal-top-info">
+          <div class="modal-title-line">
+            <h3 class="modal-name" id="modalName"></h3>
+            <span class="price-inline" id="modalPrice"></span>
           </div>
-
-          <!-- Описание ровно в 2 строки -->
-          <p id="modalDescription" class="text-[12.5px] md:text-[13px] text-roast leading-[1.35] line-clamp-2">
-            Описание напитка и вкусовых нот.
-          </p>
+          <p class="modal-desc" id="modalDesc"></p>
         </div>
 
-        <!-- Средняя часть: Селектор Объёма + Селектор Молока / Подачи (2 колонки рядом на мобильном) -->
-        <div class="modal-options-grid flex flex-col md:gap-2.5">
-          <div class="min-w-0">
-            <span id="modalVolumeLabel" class="text-[10px] md:text-[11px] font-bold uppercase tracking-wider text-mutedText block mb-1">
-              Объём
-            </span>
-            <div id="modalVolumeOptions" class="flex flex-wrap gap-1 md:gap-1.5">
-              <!-- Кнопки объёма -->
-            </div>
+        <div class="modal-choices">
+          <div>
+            <div class="choice-label">Объём / порция</div>
+            <div class="choice-group" id="sizeGroup"></div>
           </div>
-
-          <div class="min-w-0">
-            <span id="modalSecondOptionLabel" class="text-[10px] md:text-[11px] font-bold uppercase tracking-wider text-mutedText block mb-1">
-              Молоко
-            </span>
-            <div id="modalSecondOptions" class="flex flex-wrap gap-1 md:gap-1.5">
-              <!-- Кнопки молока или способа подачи -->
-            </div>
+          <div>
+            <div class="choice-label">Молоко / подача</div>
+            <div class="choice-group" id="extraGroup"></div>
           </div>
         </div>
 
-        <!-- Нижняя плашка: Состав и КБЖУ в одну компактную строку -->
-        <div class="modal-soft-pill px-2.5 md:px-3 py-1.5 md:py-2 rounded-xl text-[11.5px] md:text-xs flex items-center justify-between gap-2 min-w-0">
-          <div class="truncate text-espresso min-w-0">
-            <span class="text-mutedText">Состав: </span>
-            <span id="modalOrigin" class="font-semibold">Эфиопия Гуджи</span>
-          </div>
-          <div class="truncate text-roast font-semibold shrink-0">
-            <span id="modalNutrition">110 ккал · 4/5/11 г</span>
-          </div>
-        </div>
-
+        <div class="modal-specs" id="modalSpecs"></div>
       </div>
-
     </div>
   </div>
 
-  <!-- ==================== ЛОГИКА ВИТРИНЫ (JAVASCRIPT) ==================== -->
   <script>
-    /**
-     * Опции молока для молочных напитков
-     */
-    const MILK_OPTIONS = [
-      { id: 'regular', label: 'Обычное', extraPrice: 0 },
-      { id: 'oat', label: 'Овсяное', extraPrice: 50 },
-      { id: 'almond', label: 'Миндальное', extraPrice: 60 },
-      { id: 'lactose-free', label: 'Безлактозное', extraPrice: 40 }
-    ];
+    (function () {
+      const CATEGORIES = [
+        'Все',
+        'Классика',
+        'Авторский кофе',
+        'Альтернатива',
+        'Матча и чай',
+        'Выпечка'
+      ];
 
-    /**
-     * Опции подачи для напитков без молока и выпечки (для симметричной высоты модального окна)
-     */
-    const SERVING_OPTIONS = {
-      hotDrink: [
-        { id: 'in-house', label: 'В керамике', extraPrice: 0 },
-        { id: 'to-go', label: 'С собой в стакане', extraPrice: 0 }
-      ],
-      coldDrink: [
-        { id: 'with-ice', label: 'Со льдом', extraPrice: 0 },
-        { id: 'less-ice', label: 'Меньше льда', extraPrice: 0 }
-      ],
-      pastry: [
-        { id: 'warm', label: 'Подогреть', extraPrice: 0 },
-        { id: 'room', label: 'Без подогрева', extraPrice: 0 }
-      ]
-    };
+      const MENU_ITEMS = [
+        {
+          id: 1,
+          name: 'Капучино Пекуччи',
+          category: 'Классика',
+          badge: 'Хит',
+          badgeType: 'hit',
+          price: 290,
+          desc: 'Двойной эспрессо из бразильского и эфиопского зерна с плотной микропеной.',
+          composition: 'Эспрессо 100% арабика, молоко',
+          nutrition: '145 ккал · Б 7 г · Ж 8 г · У 11 г',
+          img: 'https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '250 мл', delta: 0 },
+            { label: '350 мл', delta: 60 }
+          ],
+          extras: [
+            { label: 'Обычное', delta: 0 },
+            { label: 'Овсяное', delta: 50 },
+            { label: 'Кокосовое', delta: 50 }
+          ]
+        },
+        {
+          id: 2,
+          name: 'Флэт уайт',
+          category: 'Классика',
+          price: 310,
+          desc: 'Насыщенный ристретто с тонким слоем бархатистого молока и нотами фундука.',
+          composition: 'Двойной ристретто, молоко',
+          nutrition: '128 ккал · Б 6 г · Ж 7 г · У 9 г',
+          img: 'https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '200 мл', delta: 0 },
+            { label: '250 мл', delta: 40 }
+          ],
+          extras: [
+            { label: 'Обычное', delta: 0 },
+            { label: 'Овсяное', delta: 50 },
+            { label: 'Миндальное', delta: 60 }
+          ]
+        },
+        {
+          id: 3,
+          name: 'Пряный пекан-латте',
+          category: 'Авторский кофе',
+          badge: 'Новинка',
+          badgeType: 'new',
+          price: 360,
+          desc: 'Фирменный латте с домашней пастой из жареного пекана, корицей и ванилью.',
+          composition: 'Эспрессо, молоко, паста пекан, специи',
+          nutrition: '240 ккал · Б 8 г · Ж 13 г · У 22 г',
+          img: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '300 мл', delta: 0 },
+            { label: '400 мл', delta: 70 }
+          ],
+          extras: [
+            { label: 'Обычное', delta: 0 },
+            { label: 'Овсяное', delta: 50 },
+            { label: 'Кокосовое', delta: 50 }
+          ]
+        },
+        {
+          id: 4,
+          name: 'Цитрусовый эспрессо-тоник',
+          category: 'Авторский кофе',
+          price: 340,
+          desc: 'Освежающий тоник, светлый эспрессо и цедра свежего апельсина.',
+          composition: 'Эспрессо, тоник, апельсиновая цедра',
+          nutrition: '95 ккал · Б 1 г · Ж 0 г · У 21 г',
+          img: 'https://images.unsplash.com/photo-1517701550927-30cf4ba1dba5?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '300 мл', delta: 0 },
+            { label: '400 мл', delta: 60 }
+          ],
+          extras: [
+            { label: 'Классический', delta: 0 },
+            { label: 'С грейпфрутом', delta: 30 }
+          ]
+        },
+        {
+          id: 5,
+          name: 'Воронка V60 Эфиопия',
+          category: 'Альтернатива',
+          badge: 'Хит',
+          badgeType: 'hit',
+          price: 330,
+          desc: 'Чистый ручной пролив с яркими оттенками бергамота, персика и жасмина.',
+          composition: 'Спешелти зерно Эфиопия Гуджи, вода',
+          nutrition: '5 ккал · Б 0 г · Ж 0 г · У 1 г',
+          img: 'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '250 мл', delta: 0 },
+            { label: '350 мл', delta: 70 }
+          ],
+          extras: [
+            { label: 'Горячий', delta: 0 },
+            { label: 'Со льдом', delta: 0 }
+          ]
+        },
+        {
+          id: 6,
+          name: 'Кенийский пуровер',
+          category: 'Альтернатива',
+          price: 350,
+          desc: 'Ягодная кислотность чёрной смородины и сочное послевкусие красной смородины.',
+          composition: 'Спешелти зерно Кения Ньери, вода',
+          nutrition: '5 ккал · Б 0 г · Ж 0 г · У 1 г',
+          img: 'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '250 мл', delta: 0 },
+            { label: '350 мл', delta: 70 }
+          ],
+          extras: [
+            { label: 'Горячий', delta: 0 },
+            { label: 'Со льдом', delta: 0 }
+          ]
+        },
+        {
+          id: 7,
+          name: 'Матча-латте Удзи',
+          category: 'Матча и чай',
+          badge: 'Новинка',
+          badgeType: 'new',
+          price: 350,
+          desc: 'Церемониальный зелёный чай матча, взбитый бамбуковым венчиком, с нежным молоком.',
+          composition: 'Японский чай матча, молоко',
+          nutrition: '150 ккал · Б 7 г · Ж 6 г · У 14 г',
+          img: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '250 мл', delta: 0 },
+            { label: '350 мл', delta: 60 }
+          ],
+          extras: [
+            { label: 'Обычное', delta: 0 },
+            { label: 'Кокосовое', delta: 50 },
+            { label: 'Овсяное', delta: 50 }
+          ]
+        },
+        {
+          id: 8,
+          name: 'Миндальный круассан',
+          category: 'Выпечка',
+          badge: 'Хит',
+          badgeType: 'hit',
+          price: 270,
+          desc: 'Слоёный круассан на сливочном масле с миндальным франжипаном и лепестками миндаля.',
+          composition: 'Пшеничная мука, масло, миндаль, яйцо',
+          nutrition: '390 ккал · Б 8 г · Ж 24 г · У 35 г',
+          img: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '1 шт.', delta: 0 }
+          ],
+          extras: [
+            { label: 'Тёплый', delta: 0 },
+            { label: 'Комнатный', delta: 0 }
+          ]
+        },
+        {
+          id: 9,
+          name: 'Кардамоновая улитка',
+          category: 'Выпечка',
+          price: 240,
+          desc: 'Мягкая сдобная булочка со свежемолотым зелёным кардамоном и сахарной корочкой.',
+          composition: 'Мука, сливочное масло, кардамон, сахар',
+          nutrition: '340 ккал · Б 6 г · Ж 16 г · У 43 г',
+          img: 'https://images.unsplash.com/photo-1509365465985-25d11c17e812?auto=format&fit=crop&w=800&q=80',
+          sizes: [
+            { label: '1 шт.', delta: 0 }
+          ],
+          extras: [
+            { label: 'Тёплая', delta: 0 },
+            { label: 'Комнатная', delta: 0 }
+          ]
+        }
+      ];
 
-    /**
-     * 9 позиций спешелти-кофейни across 5 categories
-     */
-    const MENU_ITEMS = [
-      {
-        id: 1,
-        name: 'Двойной эспрессо',
-        category: 'classic',
-        categoryLabel: 'Классика',
-        baseVolume: '60 мл',
-        basePrice: 210,
-        volumes: [
-          { label: '60 мл (Двойной)', priceDelta: 0 },
-          { label: '90 мл (Лунго)', priceDelta: 20 }
-        ],
-        hasMilkOption: false,
-        servingType: 'hotDrink',
-        shortDesc: 'Плотный сбалансированный шот с бархатистой крема и нотами тёмного шоколада и фундука.',
-        origin: 'Бразилия Можиана, натуральная',
-        nutrition: '12 ккал · 0.6/0.3/1.5 г',
-        image: 'https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 2,
-        name: 'Флэт Уайт',
-        category: 'classic',
-        categoryLabel: 'Классика',
-        baseVolume: '200 мл',
-        basePrice: 290,
-        volumes: [
-          { label: '200 мл', priceDelta: 0 },
-          { label: '250 мл', priceDelta: 40 }
-        ],
-        hasMilkOption: true,
-        servingType: 'hotDrink',
-        shortDesc: 'Двойной ристретто и шелковистое молоко с глянцевой микропеной и нотами красных ягод.',
-        origin: 'Колумбия Уила, мытая',
-        nutrition: '115 ккал · 5.4/6.0/8.8 г',
-        image: 'https://images.unsplash.com/photo-1577968897966-3d4325b36b61?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 3,
-        name: 'Капучино классический',
-        category: 'classic',
-        categoryLabel: 'Классика',
-        baseVolume: '250 мл',
-        basePrice: 280,
-        volumes: [
-          { label: '250 мл', priceDelta: 0 },
-          { label: '350 мл', priceDelta: 60 }
-        ],
-        hasMilkOption: true,
-        servingType: 'hotDrink',
-        shortDesc: 'Классический эспрессо и воздушная молочная пена при температуре 60°C с нотами какао.',
-        origin: 'Бразилия + Эфиопия (бленд)',
-        nutrition: '130 ккал · 6.2/6.8/10.2 г',
-        image: 'https://images.unsplash.com/photo-1534778101976-62847782c213?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 4,
-        name: 'Раф «Солёная карамель»',
-        category: 'signature',
-        categoryLabel: 'Авторский кофе',
-        baseVolume: '300 мл',
-        basePrice: 370,
-        volumes: [
-          { label: '300 мл', priceDelta: 0 },
-          { label: '400 мл', priceDelta: 60 }
-        ],
-        hasMilkOption: false,
-        servingType: 'hotDrink',
-        shortDesc: 'Сливки, эспрессо, домашняя солёная карамель на морской соли и натуральная ваниль.',
-        origin: 'Бразилия Серрадо + сливки 10%',
-        nutrition: '285 ккал · 4.8/16.5/28 г',
-        image: 'https://images.unsplash.com/photo-1461023058943-07fcbe16d735?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 5,
-        name: 'Латте «Халва и кардамон»',
-        category: 'signature',
-        categoryLabel: 'Авторский кофе',
-        baseVolume: '300 мл',
-        basePrice: 360,
-        volumes: [
-          { label: '300 мл', priceDelta: 0 },
-          { label: '400 мл', priceDelta: 60 }
-        ],
-        hasMilkOption: true,
-        servingType: 'hotDrink',
-        shortDesc: 'Тёплый пряный латте с пастой из кунжутной халвы тахини и зелёным кардамоном.',
-        origin: 'Колумбия Супремо + тахини',
-        nutrition: '240 ккал · 7.2/11.4/25.5 г',
-        image: 'https://images.unsplash.com/photo-1570968915860-54d5c301fa9f?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 6,
-        name: 'Воронка V60 Эфиопия Гуджи',
-        category: 'alternative',
-        categoryLabel: 'Альтернатива',
-        baseVolume: '250 мл',
-        basePrice: 330,
-        volumes: [
-          { label: '250 мл', priceDelta: 0 },
-          { label: '400 мл (Чайник)', priceDelta: 110 }
-        ],
-        hasMilkOption: false,
-        servingType: 'hotDrink',
-        shortDesc: 'Ручное заваривание методом пуровер с лёгким чайным телом, нотами жасмина и персика.',
-        origin: 'Эфиопия Гуджи, 2100 м',
-        nutrition: '5 ккал · 0.2/0.0/0.8 г',
-        image: 'https://images.unsplash.com/photo-1544787219-7f47ccb76574?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 7,
-        name: 'Церемониальный матча-латте',
-        category: 'matcha-tea',
-        categoryLabel: 'Матча и чай',
-        baseVolume: '250 мл',
-        basePrice: 340,
-        volumes: [
-          { label: '250 мл', priceDelta: 0 },
-          { label: '350 мл', priceDelta: 50 }
-        ],
-        hasMilkOption: true,
-        servingType: 'hotDrink',
-        shortDesc: 'Японский зелёный чай Удзи первого сбора, взбитый венчиком тясэн с нежным молоком.',
-        origin: 'Япония, Киото (Удзи)',
-        nutrition: '145 ккал · 5.8/6.2/15.0 г',
-        image: 'https://images.unsplash.com/photo-1515823064-d6e0c04616a7?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 8,
-        name: 'Миндальный круассан',
-        category: 'desserts',
-        categoryLabel: 'Выпечка',
-        baseVolume: '135 г',
-        basePrice: 310,
-        volumes: [
-          { label: '135 г (1 шт.)', priceDelta: 0 },
-          { label: '270 г (2 шт.)', priceDelta: 290 }
-        ],
-        hasMilkOption: false,
-        servingType: 'pastry',
-        shortDesc: 'Хрустящее слоёное тесто на масле 82,5% с кремом франжипан и лепестками миндаля.',
-        origin: 'Мука в/с, масло 82.5%, миндаль',
-        nutrition: '440 ккал · 9.5/26.0/41.0 г',
-        image: 'https://images.unsplash.com/photo-1555507036-ab1f4038808a?auto=format&fit=crop&w=800&q=80'
-      },
-      {
-        id: 9,
-        name: 'Баскский чизкейк',
-        category: 'desserts',
-        categoryLabel: 'Выпечка',
-        baseVolume: '150 г',
-        basePrice: 390,
-        volumes: [
-          { label: '150 г (Порция)', priceDelta: 0 },
-          { label: '300 г (Двойной)', priceDelta: 360 }
-        ],
-        hasMilkOption: false,
-        servingType: 'pastry',
-        shortDesc: 'Нежный обожжённый чизкейк без песочной основы с карамельной корочкой и кремовым центром.',
-        origin: 'Фермерский сыр, сливки 33%, ваниль',
-        nutrition: '415 ккал · 7.8/31.0/26.0 г',
-        image: 'https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=800&q=80'
+      const FALLBACK_IMG =
+        'data:image/svg+xml;charset=UTF-8,' +
+        encodeURIComponent(
+          '<svg xmlns="http://www.w3.org/2000/svg" width="800" height="600" viewBox="0 0 800 600">' +
+            '<rect width="800" height="600" fill="#DED3C3"/>' +
+            '<text x="400" y="310" text-anchor="middle" fill="#30251F" font-family="Georgia, serif" font-size="36" letter-spacing="6">ПЕКУЧЧИ</text>' +
+          '</svg>'
+        );
+
+      let activeCategory = 'Все';
+      let searchQuery = '';
+      let sortOrder = 'default';
+
+      let activeItem = null;
+      let sizeIndex = 0;
+      let extraIndex = 0;
+
+      const categoryTabsEl = document.getElementById('categoryTabs');
+      const searchBoxEl = document.getElementById('searchBox');
+      const sortBoxEl = document.getElementById('sortBox');
+      const cardsGridEl = document.getElementById('cardsGrid');
+
+      const modalEl = document.getElementById('itemModal');
+      const modalCloseBtnEl = document.getElementById('modalCloseBtn');
+      const modalPhotoEl = document.getElementById('modalPhoto');
+      const modalNameEl = document.getElementById('modalName');
+      const modalPriceEl = document.getElementById('modalPrice');
+      const modalDescEl = document.getElementById('modalDesc');
+      const sizeGroupEl = document.getElementById('sizeGroup');
+      const extraGroupEl = document.getElementById('extraGroup');
+      const modalSpecsEl = document.getElementById('modalSpecs');
+
+      const revealObserver =
+        'IntersectionObserver' in window
+          ? new IntersectionObserver(
+              (entries) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                    revealObserver.unobserve(entry.target);
+                  }
+                });
+              },
+              { threshold: 0.08 }
+            )
+          : null;
+
+      function formatPrice(val) {
+        return `${val} <span>₽</span>`;
       }
-    ];
 
-    // Состояние приложения
-    const state = {
-      activeCategory: 'all',
-      searchQuery: '',
-      sortBy: 'default',
-      modalState: {
-        itemId: null,
-        selectedVolumeIdx: 0,
-        selectedSecondId: 'regular'
+      function renderTabs() {
+        categoryTabsEl.innerHTML = '';
+        CATEGORIES.forEach((cat) => {
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = 'cat-btn' + (cat === activeCategory ? ' active' : '');
+          btn.textContent = cat;
+          btn.addEventListener('click', () => {
+            activeCategory = cat;
+            renderTabs();
+            renderCards();
+          });
+          categoryTabsEl.appendChild(btn);
+        });
       }
-    };
 
-    // Ссылки на DOM-элементы
-    const productsGrid = document.getElementById('productsGrid');
-    const emptyState = document.getElementById('emptyState');
-    const resultsCounter = document.getElementById('resultsCounter');
-    const resetAllFiltersBtn = document.getElementById('resetAllFiltersBtn');
-    const searchInput = document.getElementById('searchInput');
-    const clearSearchBtn = document.getElementById('clearSearchBtn');
-    const sortSelect = document.getElementById('sortSelect');
-    const categoryButtons = document.querySelectorAll('.filter-btn');
+      function filteredItems() {
+        const q = searchQuery.trim().toLowerCase();
+        const list = MENU_ITEMS.filter((item) => {
+          const okCat = activeCategory === 'Все' || item.category === activeCategory;
+          const okQuery =
+            !q ||
+            item.name.toLowerCase().includes(q) ||
+            item.desc.toLowerCase().includes(q) ||
+            item.composition.toLowerCase().includes(q);
+          return okCat && okQuery;
+        });
 
-    // Модальное окно
-    const productModal = document.getElementById('productModal');
-    const closeProductModalBtnMobile = document.getElementById('closeProductModalBtnMobile');
-    const closeProductModalBtnDesktop = document.getElementById('closeProductModalBtnDesktop');
+        if (sortOrder === 'price-asc') {
+          return [...list].sort((a, b) => a.price - b.price);
+        }
+        if (sortOrder === 'price-desc') {
+          return [...list].sort((a, b) => b.price - a.price);
+        }
+        return list;
+      }
 
-    // Запасной SVG-плейсхолдер
-    const FALLBACK_IMAGE = "data:image/svg+xml;charset=UTF-8,%3Csvg xmlns='http://www.w3.org/2000/svg' width='600' height='400' viewBox='0 0 600 400'%3E%3Crect width='600' height='400' fill='%23E8DDD0'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='18' fill='%238C5A3C'%3E%D0%9F%D0%95%D0%9A%D0%A3%D0%A7%D0%A7%D0%98%3C/text%3E%3C/svg%3E";
+      function renderCards() {
+        const items = filteredItems();
+        cardsGridEl.innerHTML = '';
 
-    /**
-     * Фильтрация и сортировка позиций витрины
-     */
-    function getFilteredProducts() {
-      const query = state.searchQuery.trim().toLowerCase();
+        if (!items.length) {
+          cardsGridEl.innerHTML = '<div class="empty-msg">По вашему запросу ничего не найдено.</div>';
+          return;
+        }
 
-      let filtered = MENU_ITEMS.filter(item => {
-        const matchesCategory = state.activeCategory === 'all' || item.category === state.activeCategory;
-        const matchesQuery = !query ||
-          item.name.toLowerCase().includes(query) ||
-          item.shortDesc.toLowerCase().includes(query) ||
-          item.origin.toLowerCase().includes(query);
-        return matchesCategory && matchesQuery;
+        items.forEach((item, idx) => {
+          const card = document.createElement('article');
+          card.className = 'menu-card';
+          card.tabIndex = 0;
+          card.setAttribute('role', 'button');
+          card.setAttribute('aria-label', `${item.name}, ${item.price} ₽`);
+
+          const badgeHtml = item.badge
+            ? `<span class="card-badge ${item.badgeType === 'new' ? 'badge-new' : ''}">${item.badge}</span>`
+            : '';
+
+          card.innerHTML = `
+            <div class="card-photo-wrap">
+              ${badgeHtml}
+              <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            </div>
+            <div class="card-content">
+              <div class="card-head">
+                <h3 class="card-name">${item.name}</h3>
+                <span class="card-cat-label">${item.category}</span>
+              </div>
+              <p class="card-text">${item.desc}</p>
+              <div class="card-bottom">
+                <span class="price-inline">${formatPrice(item.price)}</span>
+                <span class="card-details-link">Подробнее</span>
+              </div>
+            </div>
+          `;
+
+          const img = card.querySelector('img');
+          img.addEventListener('error', () => {
+            img.src = FALLBACK_IMG;
+          });
+
+          card.addEventListener('click', () => openModal(item));
+          card.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              openModal(item);
+            }
+          });
+
+          cardsGridEl.appendChild(card);
+
+          if (revealObserver) {
+            revealObserver.observe(card);
+            setTimeout(() => {
+              const rect = card.getBoundingClientRect();
+              if (rect.top < window.innerHeight * 0.95) {
+                card.classList.add('visible');
+              }
+            }, idx * 45);
+          } else {
+            card.classList.add('visible');
+          }
+        });
+      }
+
+      function updateModalPrice() {
+        if (!activeItem) return;
+        const dSize = activeItem.sizes[sizeIndex]?.delta || 0;
+        const dExtra = activeItem.extras[extraIndex]?.delta || 0;
+        modalPriceEl.innerHTML = formatPrice(activeItem.price + dSize + dExtra);
+      }
+
+      function renderChoices() {
+        sizeGroupEl.innerHTML = '';
+        activeItem.sizes.forEach((s, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice-pill' + (i === sizeIndex ? ' active' : '');
+          b.textContent = s.delta > 0 ? `${s.label} (+${s.delta} ₽)` : s.label;
+          b.addEventListener('click', () => {
+            sizeIndex = i;
+            renderChoices();
+            updateModalPrice();
+          });
+          sizeGroupEl.appendChild(b);
+        });
+
+        extraGroupEl.innerHTML = '';
+        activeItem.extras.forEach((ex, i) => {
+          const b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'choice-pill' + (i === extraIndex ? ' active' : '');
+          b.textContent = ex.delta > 0 ? `${ex.label} (+${ex.delta} ₽)` : ex.label;
+          b.addEventListener('click', () => {
+            extraIndex = i;
+            renderChoices();
+            updateModalPrice();
+          });
+          extraGroupEl.appendChild(b);
+        });
+      }
+
+      function openModal(item) {
+        activeItem = item;
+        sizeIndex = 0;
+        extraIndex = 0;
+
+        modalPhotoEl.src = item.img;
+        modalPhotoEl.alt = item.name;
+        modalPhotoEl.onerror = () => {
+          modalPhotoEl.src = FALLBACK_IMG;
+        };
+
+        modalNameEl.textContent = item.name;
+        modalDescEl.textContent = item.desc;
+        modalSpecsEl.innerHTML = `
+          <div><strong>Состав:</strong> ${item.composition}</div>
+          <div><strong>Пищевая ценность:</strong> ${item.nutrition}</div>
+        `;
+
+        renderChoices();
+        updateModalPrice();
+
+        modalEl.classList.add('open');
+        document.body.style.overflow = 'hidden';
+      }
+
+      function closeModal() {
+        modalEl.classList.remove('open');
+        document.body.style.overflow = '';
+        activeItem = null;
+      }
+
+      searchBoxEl.addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderCards();
       });
 
-      if (state.sortBy === 'price-asc') {
-        filtered = [...filtered].sort((a, b) => a.basePrice - b.basePrice);
-      } else if (state.sortBy === 'price-desc') {
-        filtered = [...filtered].sort((a, b) => b.basePrice - a.basePrice);
-      }
+      sortBoxEl.addEventListener('change', (e) => {
+        sortOrder = e.target.value;
+        renderCards();
+      });
 
-      return filtered;
-    }
+      modalCloseBtnEl.addEventListener('click', closeModal);
+      modalEl.addEventListener('click', (e) => {
+        if (e.target === modalEl) closeModal();
+      });
 
-    /**
-     * Рендер сетки карточек витрины (без кнопок «В заказ», цена и валюта строго в одну строку)
-     */
-    function renderProducts() {
-      const items = getFilteredProducts();
-
-      resultsCounter.textContent = `Показано позиций: ${items.length}`;
-      const isFiltered = state.activeCategory !== 'all' || state.searchQuery.trim() !== '' || state.sortBy !== 'default';
-      resetAllFiltersBtn.classList.toggle('hidden', !isFiltered);
-
-      if (items.length === 0) {
-        productsGrid.innerHTML = '';
-        productsGrid.classList.add('hidden');
-        emptyState.classList.remove('hidden');
-        return;
-      }
-
-      emptyState.classList.add('hidden');
-      productsGrid.classList.remove('hidden');
-
-      productsGrid.innerHTML = items.map(item => {
-        return `
-          <article
-            onclick="openProductModal(${item.id})"
-            class="liquid-glass-card animate-glass overflow-hidden flex flex-col justify-between group cursor-pointer"
-          >
-            <div>
-              <!-- Изображение позиции -->
-              <div class="p-2.5 pb-0">
-                <div class="relative aspect-[4/3] rounded-[18px] bg-sand overflow-hidden">
-                  <img
-                    src="${item.image}"
-                    alt="${item.name}"
-                    loading="lazy"
-                    onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';"
-                    class="w-full h-full object-cover group-hover:scale-[1.04] transition-transform duration-500"
-                  >
-                  <span class="absolute top-2.5 left-2.5 liquid-glass-dark px-2.5 py-1 rounded-xl text-white text-[11px] font-semibold">
-                    ${item.categoryLabel}
-                  </span>
-                  <span class="absolute bottom-2.5 right-2.5 liquid-glass-dark px-2.5 py-0.5 rounded-lg text-white text-[11px] font-medium">
-                    ${item.baseVolume}
-                  </span>
-                </div>
-              </div>
-
-              <!-- Контентная область -->
-              <div class="p-4 sm:p-5 pb-3">
-                <h2 class="text-base sm:text-[17px] font-bold text-espresso leading-snug group-hover:text-terracotta transition-colors">
-                  ${item.name}
-                </h2>
-                <p class="text-xs text-mutedText leading-relaxed mt-1.5 line-clamp-2">
-                  ${item.shortDesc}
-                </p>
-              </div>
-            </div>
-
-            <!-- Нижняя строка: цена и валюта в одну строку + переход к составу -->
-            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-3 border-t border-espresso/10 flex items-center justify-between gap-2">
-              <div class="price-nowrap text-lg font-bold text-espresso">
-                <span>${item.basePrice}</span><span>₽</span>
-              </div>
-
-              <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-xl liquid-glass-chip text-xs font-semibold text-espresso group-hover:bg-white transition-colors">
-                <span>Состав</span>
-                <span aria-hidden="true">→</span>
-              </span>
-            </div>
-          </article>
-        `;
-      }).join('');
-    }
-
-    /**
-     * Переключение активной категории
-     */
-    function setCategory(category) {
-      state.activeCategory = category;
-      categoryButtons.forEach(btn => {
-        const isActive = btn.dataset.category === category;
-        if (isActive) {
-          btn.className = 'filter-btn active min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-all bg-espresso text-white border border-espresso cursor-pointer';
-        } else {
-          btn.className = 'filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer';
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && modalEl.classList.contains('open')) {
+          closeModal();
         }
       });
-      renderProducts();
-    }
 
-    /**
-     * Сброс всех фильтров
-     */
-    function resetAllFilters() {
-      state.searchQuery = '';
-      state.sortBy = 'default';
-      searchInput.value = '';
-      sortSelect.value = 'default';
-      clearSearchBtn.classList.add('hidden');
-      setCategory('all');
-    }
-
-    /**
-     * Получение списка опций второго ряда (Молоко или Подача)
-     */
-    function getSecondOptionsList(item) {
-      if (item.hasMilkOption) {
-        return { label: 'Молоко', options: MILK_OPTIONS };
-      }
-      return {
-        label: 'Подача',
-        options: SERVING_OPTIONS[item.servingType] || SERVING_OPTIONS.hotDrink
-      };
-    }
-
-    /**
-     * Вычисление итоговой цены в открытой карточке
-     */
-    function calculateModalPrice() {
-      const item = MENU_ITEMS.find(p => p.id === state.modalState.itemId);
-      if (!item) return 0;
-
-      const volumeObj = item.volumes[state.modalState.selectedVolumeIdx] || item.volumes[0];
-      const { options } = getSecondOptionsList(item);
-      const secondObj = options.find(o => o.id === state.modalState.selectedSecondId) || options[0];
-
-      return item.basePrice + volumeObj.priceDelta + secondObj.extraPrice;
-    }
-
-    /**
-     * Отрисовка селекторов объёма и молока/подачи в открытой карточке
-     */
-    function renderModalOptions() {
-      const item = MENU_ITEMS.find(p => p.id === state.modalState.itemId);
-      if (!item) return;
-
-      // Селектор объёма / порции
-      document.getElementById('modalVolumeLabel').textContent = item.category === 'desserts' ? 'Порция' : 'Объём';
-      const volumeOptionsContainer = document.getElementById('modalVolumeOptions');
-      volumeOptionsContainer.innerHTML = item.volumes.map((vol, idx) => {
-        const isSelected = idx === state.modalState.selectedVolumeIdx;
-        const deltaHtml = vol.priceDelta > 0
-          ? ` <span class="price-nowrap opacity-85">+${vol.priceDelta}&nbsp;₽</span>`
-          : '';
-        return `
-          <button
-            type="button"
-            onclick="selectModalVolume(${idx})"
-            class="text-[11px] md:text-[12px] px-2 py-1 md:px-2.5 md:py-1.5 rounded-lg md:rounded-xl font-semibold transition-all cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
-              isSelected
-                ? 'bg-espresso text-white'
-                : 'modal-soft-pill text-espresso'
-            }"
-          >
-            <span>${vol.label}</span>${deltaHtml}
-          </button>
-        `;
-      }).join('');
-
-      // Второй селектор: Молоко или Подача
-      const { label, options } = getSecondOptionsList(item);
-      document.getElementById('modalSecondOptionLabel').textContent = label;
-      const secondOptionsContainer = document.getElementById('modalSecondOptions');
-
-      secondOptionsContainer.innerHTML = options.map(opt => {
-        const isSelected = opt.id === state.modalState.selectedSecondId;
-        const extraHtml = opt.extraPrice > 0
-          ? ` <span class="price-nowrap opacity-85">+${opt.extraPrice}&nbsp;₽</span>`
-          : '';
-        return `
-          <button
-            type="button"
-            onclick="selectModalSecond('${opt.id}')"
-            class="text-[11px] md:text-[12px] px-2 py-1 md:px-2.5 md:py-1.5 rounded-lg md:rounded-xl font-semibold transition-all cursor-pointer inline-flex items-center gap-1 whitespace-nowrap ${
-              isSelected
-                ? 'bg-terracotta text-white'
-                : 'modal-soft-pill text-espresso'
-            }"
-          >
-            <span>${opt.label}</span>${extraHtml}
-          </button>
-        `;
-      }).join('');
-
-      // Цена строго в одну строку
-      const finalPrice = calculateModalPrice();
-      document.getElementById('modalPrice').innerHTML = `<span>${finalPrice}</span><span>₽</span>`;
-    }
-
-    function selectModalVolume(idx) {
-      state.modalState.selectedVolumeIdx = idx;
-      renderModalOptions();
-    }
-
-    function selectModalSecond(optId) {
-      state.modalState.selectedSecondId = optId;
-      renderModalOptions();
-    }
-
-    /**
-     * Открытие карточки товара (единый размер на ПК, без белой рамки, без прокрутки на телефоне)
-     */
-    function openProductModal(id) {
-      const item = MENU_ITEMS.find(p => p.id === id);
-      if (!item) return;
-
-      const { options } = getSecondOptionsList(item);
-      state.modalState.itemId = id;
-      state.modalState.selectedVolumeIdx = 0;
-      state.modalState.selectedSecondId = options[0].id;
-
-      const modalImg = document.getElementById('modalImage');
-      modalImg.src = item.image;
-      modalImg.alt = item.name;
-      modalImg.onerror = function() {
-        this.onerror = null;
-        this.src = FALLBACK_IMAGE;
-      };
-
-      document.getElementById('modalCategoryBadge').textContent = item.categoryLabel;
-      document.getElementById('modalCategorySub').textContent = item.categoryLabel;
-      document.getElementById('modalTitle').textContent = item.name;
-      document.getElementById('modalDescription').textContent = item.shortDesc;
-      document.getElementById('modalOrigin').textContent = item.origin;
-      document.getElementById('modalNutrition').textContent = item.nutrition;
-
-      renderModalOptions();
-
-      productModal.classList.remove('hidden');
-      productModal.classList.add('flex');
-      document.body.style.overflow = 'hidden';
-    }
-
-    /**
-     * Закрытие открытой карточки
-     */
-    function closeProductModal() {
-      productModal.classList.add('hidden');
-      productModal.classList.remove('flex');
-      document.body.style.overflow = '';
-    }
-
-    // ==================== ОБРАБОТЧИКИ СОБЫТИЙ ====================
-
-    categoryButtons.forEach(btn => {
-      btn.addEventListener('click', () => setCategory(btn.dataset.category));
-    });
-
-    searchInput.addEventListener('input', (e) => {
-      state.searchQuery = e.target.value;
-      clearSearchBtn.classList.toggle('hidden', state.searchQuery.length === 0);
-      renderProducts();
-    });
-
-    clearSearchBtn.addEventListener('click', () => {
-      state.searchQuery = '';
-      searchInput.value = '';
-      clearSearchBtn.classList.add('hidden');
-      searchInput.focus();
-      renderProducts();
-    });
-
-    sortSelect.addEventListener('change', (e) => {
-      state.sortBy = e.target.value;
-      renderProducts();
-    });
-
-    resetAllFiltersBtn.addEventListener('click', resetAllFilters);
-    document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
-
-    closeProductModalBtnMobile.addEventListener('click', closeProductModal);
-    closeProductModalBtnDesktop.addEventListener('click', closeProductModal);
-    productModal.addEventListener('click', (e) => {
-      if (e.target === productModal) closeProductModal();
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') {
-        closeProductModal();
-      }
-    });
-
-    // Первичная отрисовка витрины
-    renderProducts();
+      renderTabs();
+      renderCards();
+    })();
   </script>
 </body>
 </html>
