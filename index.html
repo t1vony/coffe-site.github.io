@@ -64,10 +64,22 @@
       gap: 4px;
     }
 
-    /* Плавная горизонтальная прокрутка чипов на тач-экранах */
-    .touch-scroll-x {
-      overflow-x: auto;
-      -webkit-overflow-scrolling: touch;
+    /* Контейнер категорий: на ПК без обрезания с переносом, на мобильных — плавная горизонтальная прокрутка */
+    .category-scroll {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      overflow: visible;
+      gap: 6px;
+    }
+
+    /* Панель фильтров: разрешаем перенос блока поиска и сортировки при нехватке ширины */
+    .filters-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
 
     /* ==================== ЭФФЕКТ ЖИДКОГО СТЕКЛА (LIQUID GLASS) ==================== */
@@ -203,6 +215,19 @@
 
     /* ==================== МОБИЛЬНАЯ АДАПТАЦИЯ (<= 768px) ==================== */
     @media (max-width: 768px) {
+      .category-scroll {
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        overflow-y: hidden;
+        -webkit-overflow-scrolling: touch;
+        gap: 8px;
+      }
+
+      .filters-bar {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
       .liquid-glass-card:hover {
         transform: none;
       }
@@ -348,48 +373,48 @@
 
       <!-- Стеклянная панель фильтров, поиска и сортировки -->
       <section aria-label="Фильтры витрины" class="mb-6 sm:mb-8">
-        <div class="liquid-glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-5">
-          <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-3 sm:gap-4">
+        <div class="liquid-glass-panel rounded-2xl sm:rounded-3xl p-3 sm:p-4 lg:p-5">
+          <div class="filters-bar">
             
-            <!-- Горизонтальная прокрутка чипов категорий -->
-            <div id="categoryFilters" class="flex items-center gap-2 touch-scroll-x no-scrollbar pb-1 lg:pb-0 -mx-1 px-1" role="tablist" aria-label="Категории меню">
-              <button type="button" data-category="all" class="filter-btn active min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all bg-espresso text-white border border-espresso cursor-pointer">
+            <!-- Категории: на ПК помещаются полностью без обрезания, на мобильном скроллятся -->
+            <div id="categoryFilters" class="category-scroll no-scrollbar pb-1 md:pb-0" role="tablist" aria-label="Категории меню">
+              <button type="button" data-category="all" class="filter-btn active min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-all bg-espresso text-white border border-espresso cursor-pointer">
                 Все
               </button>
-              <button type="button" data-category="classic" class="filter-btn min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
+              <button type="button" data-category="classic" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
                 Классика
               </button>
-              <button type="button" data-category="signature" class="filter-btn min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
+              <button type="button" data-category="signature" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
                 Авторский кофе
               </button>
-              <button type="button" data-category="alternative" class="filter-btn min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
+              <button type="button" data-category="alternative" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
                 Альтернатива
               </button>
-              <button type="button" data-category="matcha-tea" class="filter-btn min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
+              <button type="button" data-category="matcha-tea" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
                 Матча и чай
               </button>
-              <button type="button" data-category="desserts" class="filter-btn min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
+              <button type="button" data-category="desserts" class="filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer">
                 Выпечка
               </button>
             </div>
 
             <!-- Поиск и сортировка -->
-            <div class="grid grid-cols-1 sm:grid-cols-[minmax(190px,225px)_auto] items-stretch gap-2 shrink-0">
+            <div class="grid grid-cols-1 sm:grid-cols-[minmax(165px,195px)_auto] items-stretch gap-2 shrink-0 max-w-full">
               <div class="relative">
-                <svg class="w-4 h-4 text-mutedText absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <svg class="w-4 h-4 text-mutedText absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                   <circle cx="11" cy="11" r="8"></circle>
                   <path d="m21 21-4.3-4.3"></path>
                 </svg>
                 <input
                   id="searchInput"
                   type="text"
-                  placeholder="Поиск по названию..."
-                  class="w-full min-h-[40px] pl-9 pr-9 py-2 rounded-xl bg-white/75 border border-white/85 text-xs sm:text-sm text-espresso placeholder:text-mutedText focus:outline-none focus:bg-white focus:border-terracotta transition-all"
+                  placeholder="Поиск..."
+                  class="w-full min-h-[38px] pl-8 pr-8 py-1.5 rounded-xl bg-white/75 border border-white/85 text-xs sm:text-[13px] text-espresso placeholder:text-mutedText focus:outline-none focus:bg-white focus:border-terracotta transition-all"
                 >
                 <button
                   id="clearSearchBtn"
                   type="button"
-                  class="hidden absolute right-1.5 top-1/2 -translate-y-1/2 min-w-[30px] min-h-[30px] text-mutedText hover:text-espresso flex items-center justify-center cursor-pointer"
+                  class="hidden absolute right-1 top-1/2 -translate-y-1/2 min-w-[28px] min-h-[28px] text-mutedText hover:text-espresso flex items-center justify-center cursor-pointer"
                   aria-label="Очистить поиск"
                 >
                   <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
@@ -402,7 +427,7 @@
               <select
                 id="sortSelect"
                 aria-label="Сортировка по цене"
-                class="w-full sm:w-auto min-h-[40px] px-3 py-2 rounded-xl bg-white/75 border border-white/85 text-xs sm:text-sm text-espresso font-medium focus:outline-none focus:bg-white focus:border-terracotta cursor-pointer transition-all"
+                class="w-full sm:w-auto min-h-[38px] px-3 py-1.5 rounded-xl bg-white/75 border border-white/85 text-xs sm:text-[13px] text-espresso font-medium focus:outline-none focus:bg-white focus:border-terracotta cursor-pointer transition-all"
               >
                 <option value="default">По умолчанию</option>
                 <option value="price-asc">Сначала дешевле</option>
@@ -943,9 +968,9 @@
       categoryButtons.forEach(btn => {
         const isActive = btn.dataset.category === category;
         if (isActive) {
-          btn.className = 'filter-btn active min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap shrink-0 transition-all bg-espresso text-white border border-espresso cursor-pointer';
+          btn.className = 'filter-btn active min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-semibold whitespace-nowrap shrink-0 transition-all bg-espresso text-white border border-espresso cursor-pointer';
         } else {
-          btn.className = 'filter-btn min-h-[40px] px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer';
+          btn.className = 'filter-btn min-h-[38px] px-3 xl:px-3.5 py-1.5 rounded-xl text-xs sm:text-[13px] font-medium whitespace-nowrap shrink-0 transition-all bg-white/65 text-espresso border border-white/80 hover:bg-white cursor-pointer';
         }
       });
       renderProducts();
